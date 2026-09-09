@@ -277,19 +277,17 @@ const art: Record<string, { caption: string; Svg: (p: ArtProps) => ReactElement 
 
 export function ProjectArt({
   projectId,
-  accent,
   number,
 }: {
   projectId: string;
-  accent: string;
   number: string;
 }) {
   const entry = art[projectId];
   if (!entry) return null;
   const { caption, Svg } = entry;
   return (
-    <div className="border border-rule rounded-lg bg-paper-2 flex flex-col overflow-hidden" data-cursor={`FIG. ${number}`}>
-      <div className="aspect-[4/3] lg:aspect-[4/5] overflow-hidden rounded-t-md">
+    <figure className="flex flex-col overflow-hidden border border-ink bg-paper-2" data-cursor={`FIG. ${number}`}>
+      <div className="aspect-[4/3] overflow-hidden lg:aspect-[4/5]">
         <svg
           viewBox="0 0 400 500"
           preserveAspectRatio="xMidYMid slice"
@@ -297,12 +295,12 @@ export function ProjectArt({
           role="img"
           aria-label={caption}
         >
-          <Svg accent={accent} />
+          <Svg accent="var(--color-accent)" />
         </svg>
       </div>
-      <div className="border-t border-rule px-3 py-2 mono text-xs text-ink-soft">
-        FIG. {number} — {caption}
-      </div>
-    </div>
+      <figcaption className="border-t border-ink px-3 py-3 mono text-xs text-ink-soft">
+        FIG. {number} / {caption}
+      </figcaption>
+    </figure>
   );
 }

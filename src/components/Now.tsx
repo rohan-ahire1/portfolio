@@ -4,22 +4,15 @@ import { now } from "@/lib/content";
 
 export function Now() {
   return (
-    <section id="now" aria-label="Now" className="border-b border-rule bg-paper-secondary overflow-hidden">
-      <p className="sr-only">Currently: {now.join("; ")}.</p>
-      <div className="flex items-stretch">
-        <span className="bg-ink text-paper display text-sm px-4 py-3 min-h-[44px] shrink-0 inline-flex items-center gap-2">
-          <span aria-hidden className="inline-block h-2 w-2 rounded-full bg-status animate-pulse" />
-          NOW
-        </span>
-        <div className="flex-1 overflow-hidden flex items-center" aria-hidden="true">
-          <div className="marquee-track flex animate-marquee whitespace-nowrap">
-            {[...now, ...now].map((item, i) => (
-              <span key={i} className="mono text-xs text-ink-soft inline-flex items-center">
-                <span className="mx-4">{item}</span>
-                <span className="text-accent">·</span>
-              </span>
-            ))}
-          </div>
+    <section id="now" aria-label="Now" className="border-b border-rule bg-paper-2">
+      <div className="mx-auto flex max-w-[1400px] flex-col gap-5 px-4 py-6 md:flex-row md:items-center md:gap-10 md:px-8">
+        <span className="display shrink-0 text-2xl text-ink md:text-3xl">NOW</span>
+        <div className="flex flex-wrap gap-x-6 gap-y-2">
+          {now.map((item) => (
+            <span key={item} className="mono text-xs text-ink-soft">
+              {item}
+            </span>
+          ))}
         </div>
       </div>
     </section>

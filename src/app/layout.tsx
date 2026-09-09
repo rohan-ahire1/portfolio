@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, Source_Serif_4, Space_Grotesk } from "next/font/google";
+import { IBM_Plex_Mono, Inter_Tight, Source_Serif_4 } from "next/font/google";
 import { site } from "@/lib/content";
 import "./globals.css";
 
-const display = Space_Grotesk({
-  weight: ["500", "700"],
+const display = Inter_Tight({
+  weight: ["500", "600", "700"],
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
@@ -27,13 +27,13 @@ const siteUrl = "https://rohanahire.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Rohan Ahire — Builder · Systems · Product",
+  title: "Rohan Ahire | Builder, Systems, Product",
   description:
     "Personal portfolio: Flaggo, Coachmate, Multibagger, Extracta, WhatsApp Cleaner, Clenow NSE. Games, quant, AI, mobile.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Rohan Ahire — Builder",
-    description: "Six selected builds — games, quant, AI, mobile.",
+    title: "Rohan Ahire | Builder",
+    description: "Six selected builds: games, quant, AI, mobile.",
     type: "website",
     url: siteUrl,
     siteName: "Rohan Ahire",
@@ -42,14 +42,14 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "Rohan Ahire — Builder · Systems · Product",
+        alt: "Rohan Ahire | Builder, Systems, Product",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rohan Ahire — Builder",
-    description: "Six selected builds — games, quant, AI, mobile.",
+    title: "Rohan Ahire | Builder",
+    description: "Six selected builds: games, quant, AI, mobile.",
     images: ["/og.png"],
   },
 };

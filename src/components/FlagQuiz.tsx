@@ -15,8 +15,8 @@ export function FlagQuiz() {
 
   return (
     <div className="flex h-full flex-col">
-      <p className="mono text-[10px] text-muted mb-4">
-        FLAG №{String(questionIndex + 1).padStart(2, "0")} · WHOSE COLOURS ARE THESE?
+      <p className="mono mb-4 text-xs text-muted">
+        FLAG №{String(questionIndex + 1).padStart(2, "0")} / WHOSE COLOURS ARE THESE?
       </p>
 
       <motion.div
@@ -25,7 +25,7 @@ export function FlagQuiz() {
         transition={{ duration: 0.35 }}
         className="flex flex-1 flex-col"
       >
-        <div className="flex items-center justify-center border-2 border-ink bg-paper-2 py-8 md:py-10 mb-4">
+        <div className="mb-4 flex items-center justify-center border border-ink bg-paper-2 py-8 md:py-10">
           <span className="text-[clamp(3.5rem,8vw,5.5rem)] leading-none" aria-hidden>
             {question.flag}
           </span>
@@ -44,7 +44,7 @@ export function FlagQuiz() {
                   setPicked(option);
                   if (option !== question.answer) setShake((s) => s + 1);
                 }}
-                className={`mono text-[10px] border border-ink px-2 py-2.5 text-left transition-colors duration-200 ${
+                className={`mono border border-ink px-2 py-2.5 text-left text-xs transition-colors duration-200 ${
                   done && isAnswer
                     ? "bg-ink text-paper"
                     : done && isPicked
@@ -64,11 +64,11 @@ export function FlagQuiz() {
       <div className="mt-4 min-h-[32px]">
         {done &&
           (correct ? (
-            <span className="mono text-[11px] bg-ink text-paper px-2 py-1">
+            <span className="mono bg-ink px-2 py-1 text-xs text-paper">
               CORRECT. YOU&apos;D SURVIVE A FLAGGO STREAK.
             </span>
           ) : (
-            <span className="mono text-[11px]">
+            <span className="mono text-xs">
               <span className="bg-accent text-paper px-2 py-1">WRONG.</span>{" "}
               <a href="#flaggo" data-cursor="READ" className="slash-link">
                 STUDY MORE → FIG. 01

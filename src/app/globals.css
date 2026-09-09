@@ -1,26 +1,22 @@
 @import "tailwindcss";
 
 @theme {
-  /* Field Manual palette. Text-ink pairings all clear WCAG AA:
-     ink/paper ~15:1, ink-soft/paper ~9:1. Muted, rust, and status sit
-     near ~3.4–4.4:1 on paper, so they are reserved for large text
-     (>=24px / >=18.66px bold), non-text graphics, and UI chrome —
-     never for small body copy. */
-  --color-paper: #f4f1e9;
-  --color-paper-2: #e8ece8;
-  --color-paper-secondary: #e8ece8;
-  --color-ink: #16232b;
-  --color-ink-soft: #33414b;
-  --color-muted: #65727a;
-  --color-rule: #b8c1bd;
-  --color-accent: #d65b3f;
-  --color-status: #447a6c;
-  --color-white: #fffdf8;
-  --color-inverse: #16232b;
-  --color-inverse-text: #f4f1e9;
+  /* Modernist palette: one warm neutral field, one vermilion accent. */
+  --color-paper: #fafaf7;
+  --color-paper-2: #eeeeeb;
+  --color-paper-secondary: #eeeeeb;
+  --color-ink: #151515;
+  --color-ink-soft: #575754;
+  --color-muted: #66645f;
+  --color-rule: #c9c8c2;
+  --color-accent: #e2472f;
+  --color-status: #2f705f;
+  --color-white: #fffefa;
+  --color-inverse: #151515;
+  --color-inverse-text: #fafaf7;
 
-  --font-display: var(--font-display), "Space Grotesk", "Arial Narrow", sans-serif;
-  --font-body: var(--font-body), "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-display: var(--font-display), "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --font-body: var(--font-body), "Source Serif 4", Georgia, serif;
   --font-mono: var(--font-mono), "IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
 
   --animate-marquee: marquee 28s linear infinite;
@@ -29,324 +25,251 @@
   --animate-pulse-line: pulse-line 2.4s ease-in-out infinite;
 
   @keyframes marquee {
-    0% {
-      transform: translateX(0);
-    }
-    100% {
-      transform: translateX(-50%);
-    }
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
   }
+
   @keyframes marquee-rev {
-    0% {
-      transform: translateX(-50%);
-    }
-    100% {
-      transform: translateX(0);
-    }
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
   }
+
   @keyframes blink {
-    0%,
-    49% {
-      opacity: 1;
-    }
-    50%,
-    100% {
-      opacity: 0;
-    }
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
   }
+
   @keyframes pulse-line {
-    0%,
-    100% {
-      transform: scaleX(1);
-      opacity: 1;
-    }
-    50% {
-      transform: scaleX(0.92);
-      opacity: 0.7;
-    }
+    0%, 100% { transform: scaleX(1); opacity: 1; }
+    50% { transform: scaleX(0.92); opacity: 0.7; }
   }
+
+  @keyframes art-pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.7; }
+  }
+
+  @keyframes art-march {
+    to { stroke-dashoffset: -48; }
+  }
+
+  @keyframes art-draw-loop {
+    0% { stroke-dashoffset: 100; }
+    45%, 80% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: 100; }
+  }
+
+  @keyframes art-appear-hold {
+    0%, 40%, 82%, 100% { opacity: 0; }
+    46%, 80% { opacity: 1; }
+  }
+
+  @keyframes art-scan {
+    0% { transform: translateY(-185px); }
+    100% { transform: translateY(185px); }
+  }
+
   @keyframes grain {
-    0%,
-    100% {
-      transform: translate(0, 0);
-    }
-    10% {
-      transform: translate(-2%, -3%);
-    }
-    20% {
-      transform: translate(3%, 1%);
-    }
-    30% {
-      transform: translate(-1%, 4%);
-    }
-    40% {
-      transform: translate(2%, -2%);
-    }
-    50% {
-      transform: translate(-3%, 1%);
-    }
-    60% {
-      transform: translate(1%, 3%);
-    }
-    70% {
-      transform: translate(-2%, -1%);
-    }
-    80% {
-      transform: translate(3%, 2%);
-    }
-    90% {
-      transform: translate(-1%, -2%);
-    }
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(1%, -1%); }
+    40% { transform: translate(-1%, 1%); }
+    60% { transform: translate(1%, 1%); }
+    80% { transform: translate(-1%, -1%); }
   }
+}
+
+:root {
+  color-scheme: light;
+  --header-height: 68px;
 }
 
 html {
   scroll-behavior: smooth;
+  background: var(--color-paper);
 }
 
-/* Anchored sections clear the fixed header (#now ticker included). */
+/* Fixed header offset for every navigable section, including the Now ticker. */
 section[id],
 article[id] {
-  scroll-margin-top: 76px;
-}
-
-/* Clearly visible keyboard focus that works on paper and ink. */
-:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-  border-radius: 2px;
+  scroll-margin-top: var(--header-height);
 }
 
 body {
+  min-width: 0;
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
-/* Touch ergonomics */
+::selection {
+  background: var(--color-accent);
+  color: var(--color-paper);
+}
+
 a,
 button {
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
 
-::selection {
-  background: var(--color-ink);
-  color: var(--color-paper);
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
-/* Field-manual rules: hairline slate separators, nothing over 2px. */
-.rule {
-  height: 1px;
-  background: var(--color-rule);
-  width: 100%;
-}
-
-.rule-thick {
-  height: 2px;
-  background: var(--color-ink);
-  width: 100%;
-}
-
-.rule-double {
-  height: 6px;
-  border-top: 1px solid var(--color-rule);
-  border-bottom: 1px solid var(--color-rule);
-  background: transparent;
-}
-
-/* Display type */
+/* Typography */
 .display {
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  text-transform: uppercase;
-  line-height: 0.94;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 0.96;
 }
 
 .mono {
   font-family: var(--font-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.055em;
+  line-height: 1.35;
 }
 
-/* Grain overlay */
-.grain::after {
-  content: "";
-  pointer-events: none;
-  position: fixed;
-  inset: -20%;
-  z-index: 50;
-  opacity: 0.045;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain 6s steps(8) infinite;
-  mix-blend-mode: multiply;
+.rule {
+  width: 100%;
+  height: 1px;
+  background: var(--color-rule);
 }
 
-/* Custom cursor target */
-.magnetic {
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-}
-::-webkit-scrollbar-track {
-  background: var(--color-paper-2);
-}
-::-webkit-scrollbar-thumb {
+.rule-thick {
+  width: 100%;
+  height: 2px;
   background: var(--color-ink);
 }
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-accent);
+
+.rule-double {
+  width: 100%;
+  height: 6px;
+  border-top: 1px solid var(--color-rule);
+  border-bottom: 1px solid var(--color-rule);
 }
 
-/* Project card number wash */
+/* Keep the cursor takeover behavior while making the mark belong to the palette. */
+.magnetic {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .num-wash {
   font-family: var(--font-display);
-  font-size: clamp(4rem, 14vw, 12rem);
-  line-height: 0.75;
-  letter-spacing: -0.04em;
+  font-size: clamp(4rem, 14vw, 11rem);
+  line-height: 0.72;
+  letter-spacing: -0.06em;
   color: transparent;
-  -webkit-text-stroke: 1.5px currentColor;
-  opacity: 0.18;
+  -webkit-text-stroke: 1px currentColor;
+  opacity: 0.2;
   user-select: none;
   pointer-events: none;
 }
 
-/* Hover invert block */
 .invert-hover {
-  transition:
-    background 0.35s ease,
-    color 0.35s ease,
-    border-color 0.35s ease;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
 }
+
 .invert-hover:hover {
   background: var(--color-ink);
   color: var(--color-paper);
 }
 
-/* Link underline slash */
+.invert-hover:active {
+  transform: translateY(1px);
+}
+
 .slash-link {
   position: relative;
   display: inline-block;
+  text-decoration: none;
 }
+
 .slash-link::after {
   content: "";
   position: absolute;
+  right: 0;
+  bottom: -4px;
   left: 0;
-  bottom: -2px;
-  width: 100%;
-  height: 2px;
+  height: 1px;
   background: currentColor;
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 180ms ease;
 }
-.slash-link:hover::after {
-  transform: scaleX(1);
-}
+
+.slash-link:hover::after,
 .slash-link-active::after {
   transform: scaleX(1);
+}
+
+.slash-link-active::after {
   background: var(--color-accent);
 }
 
-/* Project index: restrained edge fade + swipe cue on small screens. */
+/* One functional mobile cue for the publication-style project index. */
 .index-fade {
-  background: linear-gradient(to left, var(--color-paper) 15%, transparent);
+  background: linear-gradient(to left, var(--color-paper) 18%, transparent);
 }
 
-/* Marquee pause */
+/* The grain is fixed and extremely quiet, so it never repaints a scrolling surface. */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.018;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 8s steps(6) infinite;
+  mix-blend-mode: multiply;
+}
+
+/* Marquee pause remains available on pointer devices. */
 .marquee-track:hover {
   animation-play-state: paused;
 }
 
-/* Living artwork */
-@keyframes art-pulse {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.4);
-    opacity: 0.7;
-  }
-}
+/* Living project diagrams */
 .art-pulse {
   animation: art-pulse 2.6s ease-in-out infinite;
   transform-box: fill-box;
   transform-origin: center;
 }
 
-@keyframes art-march {
-  to {
-    stroke-dashoffset: -48;
-  }
-}
 .art-march {
   animation: art-march 3s linear infinite;
 }
 
-/* draw → hold → erase, for paths with pathLength=100 */
-@keyframes art-draw-loop {
-  0% {
-    stroke-dashoffset: 100;
-  }
-  45%,
-  80% {
-    stroke-dashoffset: 0;
-  }
-  100% {
-    stroke-dashoffset: 100;
-  }
-}
-.art-knight-path {
+.art-knight-path,
+.art-strike {
   animation: art-draw-loop 4s ease-in-out infinite;
 }
+
 .art-strike {
-  animation: art-draw-loop 4.5s ease-in-out infinite;
+  animation-duration: 4.5s;
 }
 
-@keyframes art-appear-hold {
-  0%,
-  40%,
-  82%,
-  100% {
-    opacity: 0;
-  }
-  46%,
-  80% {
-    opacity: 1;
-  }
-}
 .art-knight-arrow {
   animation: art-appear-hold 4s ease infinite;
 }
 
-@keyframes art-scan {
-  0% {
-    transform: translateY(-185px);
-  }
-  100% {
-    transform: translateY(185px);
-  }
-}
 .art-scan {
   animation: art-scan 3.2s ease-in-out infinite alternate;
 }
 
-/* Custom cursor takeover (desktop, fine pointers only) */
+/* Custom cursor takeover, only on devices with a fine pointer. */
 @media (pointer: fine) {
   .cursor-takeover,
   .cursor-takeover a,
   .cursor-takeover button {
     cursor: none;
   }
-  /* live inserts hand the cursor back to the embedded app */
+
   .cursor-takeover [data-cursor-native],
   .cursor-takeover [data-cursor-native] a,
   .cursor-takeover [data-cursor-native] button {
@@ -354,34 +277,31 @@ button {
   }
 }
 
-/* Page load bar */
 .progress-bar {
   position: fixed;
   top: 0;
   left: 0;
-  height: 3px;
-  background: var(--color-accent);
   z-index: 100;
+  height: 2px;
+  background: var(--color-accent);
   transform-origin: left;
 }
 
-/* Diagonal stripe bg */
-.stripes {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    transparent,
-    transparent 8px,
-    rgba(22, 35, 43, 0.045) 8px,
-    rgba(22, 35, 43, 0.045) 16px
-  );
+/* The inverse contact finale is the one deliberate color-block transition. */
+.contact-finale {
+  background: var(--color-inverse);
+  color: var(--color-inverse-text);
 }
 
-/* Clip reveal helper */
-.clip-reveal {
-  clip-path: inset(0 0 100% 0);
+.contact-finale .text-ink-soft,
+.contact-finale .text-muted {
+  color: color-mix(in srgb, var(--color-inverse-text) 72%, var(--color-inverse));
 }
 
-/* Print: the site as an actual magazine spread */
+.contact-finale .border-rule {
+  border-color: color-mix(in srgb, var(--color-inverse-text) 28%, var(--color-inverse));
+}
+
 @media print {
   * {
     -webkit-print-color-adjust: exact;
@@ -389,9 +309,11 @@ button {
     animation: none !important;
     transition: none !important;
   }
+
   body {
     background: #fff;
   }
+
   .grain::after,
   header,
   .progress-bar,
@@ -400,33 +322,36 @@ button {
   section#games {
     display: none !important;
   }
+
   main a[href^="http"]::after {
     content: " (" attr(href) ")";
     font-family: var(--font-mono);
     font-size: 8px;
     color: var(--color-muted);
   }
+
   article {
     break-inside: avoid;
   }
+
   section {
     break-inside: avoid-page;
   }
 }
 
-/* Reduced motion: continuous marquees and ambient loops stop in a
-   fully-visible resting state; one-shot entrances finish instantly.
-   (Framer Motion entrances are additionally disabled globally via
-   MotionConfig reducedMotion="user".) */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
+
   .marquee-track,
   .grain::after,
   .art-pulse,
@@ -439,7 +364,10 @@ button {
     transform: none !important;
     opacity: 1 !important;
   }
-  .marquee-track:hover {
-    animation-play-state: paused;
+}
+
+@media (max-width: 639px) {
+  :root {
+    --header-height: 60px;
   }
 }

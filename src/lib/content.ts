@@ -18,18 +18,18 @@ export type Project = {
 export const site = {
   name: "Rohan Ahire",
   handle: "ROHAN",
-  role: "Builder · Systems · Product",
+  role: "Builder / Systems / Product",
   location: "India · Remote",
   email: "rohanahire1607@gmail.com",
   github: "https://github.com/rohan-ahire1",
   linkedin: "https://linkedin.com/in/rohanahire",
-  tagline: "I build trading systems, games, and AI tools — end to end, solo.",
+  tagline: "I build trading systems, games, and AI tools end to end, solo.",
   bio: "I'm an engineer who takes ideas all the way from first commit to something people can use. Right now that means a scanner for Indian stock markets, a geography game with daily challenges, and a chess coach that reads your games. Small tools, done properly.",
   availability: "Open to interesting work",
 };
 
 export const contactHref =
-  `mailto:${site.email}?subject=${encodeURIComponent("Project inquiry — via rohanahire.com")}`;
+  `mailto:${site.email}?subject=${encodeURIComponent("Project inquiry via rohanahire.com")}`;
 
 export const marquee = [
   "NEXT.JS",
@@ -56,7 +56,7 @@ export const projects: Project[] = [
       "A geography game with flag, capital, map, arcade, and daily-challenge modes. Spaced repetition decides what you see next, so the countries you miss keep coming back until they stick. Leaderboards and friend challenges for the competitive; works offline as a PWA.",
     tags: ["Game", "PWA", "Education"],
     stack: ["Vite", "React", "TypeScript", "Supabase", "Tailwind"],
-    year: "2025–26",
+    year: "2025-26",
     status: "Active",
     live: "https://flaggo.rohanahire.com",
     demo: "https://flaggo.rohanahire.com",
@@ -68,7 +68,7 @@ export const projects: Project[] = [
     title: "COACHMATE",
     subtitle: "A chess coach that reads your games",
     blurb:
-      "Type a Chess.com username and get a plain-English report on the mistakes you keep repeating — then drill those exact positions, or play a bot tuned to your level. Stockfish runs in the browser, so your games never leave your device; only the patterns do. Free, mobile-first.",
+      "Type a Chess.com username and get a plain-English report on the mistakes you keep repeating, then drill those exact positions, or play a bot tuned to your level. Stockfish runs in the browser, so your games never leave your device; only the patterns do. Free, mobile-first.",
     tags: ["AI", "Chess", "WASM"],
     stack: ["Next.js", "Stockfish", "chess.js", "OpenRouter"],
     year: "2026",
@@ -94,7 +94,7 @@ export const projects: Project[] = [
     title: "EXTRACTA",
     subtitle: "Documents in, structured data out",
     blurb:
-      "A demo of what document extraction should feel like: drop in an invoice or a resume and watch it become editable, confidence-scored fields. The AI path is mocked on purpose — this one exists to get the product experience right, not the plumbing.",
+      "A demo of what document extraction should feel like: drop in an invoice or a resume and watch it become editable, confidence-scored fields. The AI path is mocked on purpose. This one exists to get the product experience right, not the plumbing.",
     tags: ["AI Demo", "Docs", "Product"],
     stack: ["Next.js", "Framer Motion", "Three.js", "Tailwind"],
     year: "2025",
@@ -107,7 +107,7 @@ export const projects: Project[] = [
     title: "WA CLEANER",
     subtitle: "Duplicate media, safely deleted",
     blurb:
-      "An Android app that finds the duplicate photos and forgotten large files eating your storage, then deletes them safely — with trash and undo. Built on Android's own storage framework, so it only ever touches the folders you pick.",
+      "An Android app that finds the duplicate photos and forgotten large files eating your storage, then deletes them safely with trash and undo. Built on Android's own storage framework, so it only ever touches the folders you pick.",
     tags: ["Mobile", "Android", "Utility"],
     stack: ["Expo", "React Native", "Room", "Kotlin module"],
     year: "2025",
@@ -123,7 +123,7 @@ export const projects: Project[] = [
       "Andreas Clenow's momentum rules, adapted for Indian equities: rank the Nifty universe by trend strength, size positions by volatility, rebalance monthly. Backtested across a decade of data, now producing live signals through a broker API.",
     tags: ["Quant", "Backtest", "Live"],
     stack: ["Python", "yfinance", "Dhan API", "Pandas"],
-    year: "2025–26",
+    year: "2025-26",
     status: "Research",
     accent: "#C45C26",
   },
@@ -133,7 +133,7 @@ export const now = [
   "SHIPPING FLAGGO DAILY CHALLENGES",
   "TUNING MULTIBAGGER SIGNALS",
   "COACHMATE BOT DIFFICULTY MODES",
-  "READING: CLENOW — STOCKS ON THE MOVE",
+  "READING: CLENOW / STOCKS ON THE MOVE",
   "EXPLORING WASM ENGINES",
 ];
 
@@ -146,13 +146,13 @@ export type Stat = {
 };
 
 // TODO(rohan): replace commits/repos/rating/cagr with real numbers.
-// Token count is real — refresh with `python3 scripts/token_stats.py`.
+// Token count is real. Refresh with `python3 scripts/token_stats.py`.
 export const stats: Stat[] = [
   { value: 3.29, suffix: "B", decimals: 2, label: "LLM TOKENS", note: "claude + codex, work & personal" },
   { value: 700, suffix: "+", label: "COMMITS", note: "last 12 months" },
   { value: 24, suffix: "", label: "PUBLIC REPOS", note: "github" },
   { value: 1600, suffix: "", label: "RAPID RATING", note: "chess.com" },
-  { value: 18, suffix: "%", label: "BACKTEST CAGR", note: "clenow nse, 2015–25" },
+  { value: 18, suffix: "%", label: "BACKTEST CAGR", note: "clenow nse, 2015-25" },
 ];
 
 export type ChessPuzzle = {

@@ -79,8 +79,8 @@ export function ChessPuzzle() {
   return (
     <div className="flex h-full flex-col">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <p className="mono text-[10px] text-muted">
-          PUZZLE №{String(puzzleIndex + 1).padStart(2, "0")} · WHITE TO MOVE · MATE IN ONE
+        <p className="mono text-xs text-muted">
+          PUZZLE №{String(puzzleIndex + 1).padStart(2, "0")} / WHITE TO MOVE / MATE IN ONE
         </p>
         {state === "playing" && misses >= 3 && (
           <button
@@ -89,7 +89,7 @@ export function ChessPuzzle() {
               setState("revealed");
             }}
             data-cursor="GIVE UP"
-            className="mono text-[10px] border border-ink px-2 py-1 invert-hover"
+            className="mono border border-ink px-2 py-1 text-xs invert-hover"
           >
             REVEAL
           </button>
@@ -100,7 +100,7 @@ export function ChessPuzzle() {
         key={shake}
         animate={shake > 0 ? { x: [0, -8, 8, -5, 5, 0] } : undefined}
         transition={{ duration: 0.35 }}
-        className="grid aspect-square w-full max-w-[420px] grid-cols-8 border-2 border-ink select-none"
+        className="grid aspect-square w-full max-w-[420px] grid-cols-8 border border-ink select-none"
       >
         {board.map((piece, i) => {
           const light = (Math.floor(i / 8) + i) % 2 === 0;
@@ -127,27 +127,27 @@ export function ChessPuzzle() {
 
       <div className="mt-4 min-h-[52px]">
         {state === "playing" && (
-          <p className="mono text-[10px] text-muted">
+          <p className="mono text-xs text-muted">
             HINT: {puzzle.hint}
             {misses > 0 && ` · ${misses} MISS${misses > 1 ? "ES" : ""}`}
           </p>
         )}
         {state === "solved" && (
           <div className="flex flex-wrap items-center gap-3">
-            <span className="mono text-[11px] bg-accent text-paper px-2 py-1">
-              {puzzle.san} — MATE. NICELY DONE.
+            <span className="mono bg-accent px-2 py-1 text-xs text-paper">
+              {puzzle.san} / MATE. NICELY DONE.
             </span>
-            <a href="#chess-coach" data-cursor="READ" className="mono text-[10px] slash-link">
+            <a href="#chess-coach" data-cursor="READ" className="mono text-xs slash-link">
               YOUR GAMES HAVE PATTERNS TOO → FIG. 02
             </a>
           </div>
         )}
         {state === "revealed" && (
           <div className="flex flex-wrap items-center gap-3">
-            <span className="mono text-[11px] border border-ink px-2 py-1">
+            <span className="mono border border-ink px-2 py-1 text-xs">
               THE ANSWER: {puzzle.san}
             </span>
-            <a href="#chess-coach" data-cursor="READ" className="mono text-[10px] slash-link">
+            <a href="#chess-coach" data-cursor="READ" className="mono text-xs slash-link">
               COACHMATE FIXES THIS → FIG. 02
             </a>
           </div>

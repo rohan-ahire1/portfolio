@@ -39,7 +39,7 @@ function StatCell({
     : `${Math.round(stat.value).toLocaleString("en-IN")}${stat.suffix}`;
 
   return (
-    <div ref={ref} className={`bg-paper p-6 md:p-8 ${className}`}>
+    <div ref={ref} className={`min-h-[150px] bg-paper p-5 md:p-7 ${className}`}>
       <p
         className="display text-[clamp(2.3rem,5.5vw,4rem)] text-ink leading-none"
         aria-label={`${finalText} ${stat.label}`}
@@ -47,20 +47,18 @@ function StatCell({
         <motion.span aria-hidden="true">{rounded}</motion.span>
         <span className="text-accent" aria-hidden="true">{stat.suffix}</span>
       </p>
-      <p className="mono text-sm text-ink mt-3">{stat.label}</p>
-      <p className="mono text-xs text-ink-soft mt-1">{stat.note}</p>
+      <p className="mono mt-4 text-xs text-ink">{stat.label}</p>
+      <p className="mono mt-1 text-xs text-ink-soft">{stat.note}</p>
     </div>
   );
 }
 
 export function Numbers() {
   return (
-    <section id="numbers" className="border-b border-rule bg-paper-secondary/40">
-      <div className="mx-auto max-w-[1400px] px-4 md:px-8 py-12 md:py-16">
-        <p className="mono text-sm text-ink-soft mb-6">
-          SECTION 04 — BY THE NUMBERS
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-px border border-rule rounded-lg overflow-hidden bg-rule">
+    <section id="numbers" className="border-b border-rule bg-paper-2">
+      <div className="mx-auto max-w-[1400px] px-4 py-12 md:px-8 md:py-16">
+        <p className="mono mb-6 text-xs text-ink-soft">BY THE NUMBERS</p>
+        <div className="grid grid-cols-1 gap-px border-y border-rule bg-rule sm:grid-cols-2 lg:grid-cols-5">
           {stats.map((s, i) => (
             <StatCell
               key={s.label}
