@@ -33,26 +33,34 @@ function StatCell({
     return () => controls.stop();
   }, [inView, count, stat.value, index]);
 
+  // Assistive tech gets one stable final value, not the count-up frames.
+  const finalText = stat.decimals
+    ? `${stat.value.toFixed(stat.decimals)}${stat.suffix}`
+    : `${Math.round(stat.value).toLocaleString("en-IN")}${stat.suffix}`;
+
   return (
     <div ref={ref} className={`bg-paper p-6 md:p-8 ${className}`}>
-      <p className="display text-[clamp(2.5rem,6vw,4.5rem)] text-ink leading-none">
-        <motion.span>{rounded}</motion.span>
-        <span className="text-signal">{stat.suffix}</span>
+      <p
+        className="display text-[clamp(2.3rem,5.5vw,4rem)] text-ink leading-none"
+        aria-label={`${finalText} ${stat.label}`}
+      >
+        <motion.span aria-hidden="true">{rounded}</motion.span>
+        <span className="text-accent" aria-hidden="true">{stat.suffix}</span>
       </p>
-      <p className="mono text-[11px] text-ink mt-3">{stat.label}</p>
-      <p className="mono text-[10px] text-muted mt-1">{stat.note}</p>
+      <p className="mono text-sm text-ink mt-3">{stat.label}</p>
+      <p className="mono text-xs text-ink-soft mt-1">{stat.note}</p>
     </div>
   );
 }
 
 export function Numbers() {
   return (
-    <section id="numbers" className="border-b-2 border-ink">
+    <section id="numbers" className="border-b border-rule bg-paper-secondary/40">
       <div className="mx-auto max-w-[1400px] px-4 md:px-8 py-12 md:py-16">
-        <p className="mono text-[11px] text-muted mb-6">
+        <p className="mono text-sm text-ink-soft mb-6">
           SECTION 04 — BY THE NUMBERS
         </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-px border-2 border-ink bg-ink">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-px border border-rule rounded-lg overflow-hidden bg-rule">
           {stats.map((s, i) => (
             <StatCell
               key={s.label}

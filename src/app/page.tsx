@@ -9,10 +9,13 @@ import { Now } from "@/components/Now";
 import { Numbers } from "@/components/Numbers";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { Work } from "@/components/Work";
+import { MotionConfig } from "framer-motion";
 
 export default function Home() {
   return (
-    <>
+    // Honor the OS reduced-motion setting across all Framer Motion
+    // entrances; CSS handles marquees and ambient SVG loops.
+    <MotionConfig reducedMotion="user">
       <IntroWipe />
       <Cursor />
       <ConsoleNote />
@@ -26,6 +29,6 @@ export default function Home() {
         <Now />
         <Contact />
       </main>
-    </>
+    </MotionConfig>
   );
 }

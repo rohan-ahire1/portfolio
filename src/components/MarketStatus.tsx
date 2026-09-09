@@ -37,7 +37,7 @@ export function MarketStatus() {
     <span className="flex items-center gap-2" title="NSE regular session, IST clock">
       <span
         className={`inline-block h-2 w-2 rounded-full ${
-          status.open ? "bg-signal animate-pulse" : "bg-muted"
+          status.open ? "bg-status animate-pulse" : "bg-muted"
         }`}
       />
       NSE {status.open ? "OPEN" : "CLOSED"} · {status.time} IST

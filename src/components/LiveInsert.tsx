@@ -3,7 +3,7 @@
 import { ProjectArt } from "@/components/ProjectArt";
 import type { Project } from "@/lib/content";
 import { AnimatePresence, motion } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 /**
  * The project's art column: static FIG artwork with a "run live insert"
@@ -11,6 +11,16 @@ import { useState } from "react";
  */
 export function LiveInsert({ project }: { project: Project }) {
   const [active, setActive] = useState(false);
+
+  // Keyboard users can dismiss the insert with Escape as well as the button.
+  useEffect(() => {
+    if (!active) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActive(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [active]);
 
   if (!project.demo) {
     return (
@@ -36,11 +46,13 @@ export function LiveInsert({ project }: { project: Project }) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             data-cursor-native
-            className="border-2 border-ink bg-paper flex flex-col"
+            role="region"
+            aria-label={`${project.title} — live demo`}
+            className="border border-rule rounded-lg bg-paper flex flex-col overflow-hidden shadow-[0_16px_40px_-24px_rgba(22,35,43,0.45)]"
           >
-            <div className="flex items-center justify-between gap-3 border-b border-ink px-3 py-2 mono text-[10px]">
+            <div className="flex items-center justify-between gap-3 border-b border-rule px-3 py-2 mono text-xs">
               <span className="flex items-center gap-2 text-ink">
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-signal animate-pulse" />
+                <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent animate-pulse" />
                 LIVE INSERT — {project.title}
               </span>
               <span className="flex items-center gap-3">
@@ -54,10 +66,10 @@ export function LiveInsert({ project }: { project: Project }) {
                 </a>
                 <button
                   onClick={() => setActive(false)}
-                  className="border border-ink px-1.5 py-0.5 invert-hover"
+                  className="border border-ink rounded px-1.5 py-0.5 min-h-[44px] min-w-[44px] inline-flex items-center justify-center invert-hover"
                   aria-label="Close live insert"
                 >
-                  ✕
+                  <span aria-hidden>✕</span>
                 </button>
               </span>
             </div>
@@ -67,7 +79,7 @@ export function LiveInsert({ project }: { project: Project }) {
               className="w-full aspect-[4/3] lg:aspect-[4/5] bg-paper-2"
               sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
             />
-            <div className="border-t border-ink px-3 py-2 mono text-[10px] text-muted">
+            <div className="border-t border-rule px-3 py-2 mono text-xs text-ink-soft">
               THE REAL APP, RUNNING IN THE PAGE. NOT A VIDEO.
             </div>
           </motion.div>
@@ -87,9 +99,9 @@ export function LiveInsert({ project }: { project: Project }) {
             <button
               onClick={() => setActive(true)}
               data-cursor="PLAY ▶"
-              className="display mt-2 w-full border-2 border-ink bg-ink text-paper px-4 py-3 text-sm md:text-base hover:bg-signal hover:border-signal transition-colors duration-300"
+              className="display mt-2 w-full border border-ink rounded-md bg-ink text-paper px-4 py-3 min-h-[44px] text-sm md:text-base hover:bg-accent hover:border-accent transition-colors duration-300"
             >
-              ▶ RUN LIVE INSERT — TRY {project.title}
+              <span aria-hidden>▶</span> RUN LIVE INSERT — TRY {project.title}
             </button>
             <Overlays project={project} />
           </motion.div>
@@ -110,8 +122,12 @@ function Overlays({ project }: { project: Project }) {
         {project.number}
       </span>
       <div
-        className="absolute top-3 right-3 mono text-[11px] px-2 py-1 border bg-paper"
-        style={{ borderColor: project.accent, color: project.accent }}
+        className="absolute top-3 right-3 mono text-xs px-2.5 py-1 border rounded-full bg-paper"
+        style={{
+          borderColor: project.accent,
+          // Same hue as the project accent, deepened to hold AA on paper.
+          color: `color-mix(in srgb, ${project.accent} 72%, black)`,
+        }}
       >
         {project.status}
       </div>

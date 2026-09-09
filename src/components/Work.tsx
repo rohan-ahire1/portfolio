@@ -24,7 +24,7 @@ function ProjectSpread({ project, index }: { project: Project; index: number }) 
       ref={ref}
       id={project.id}
       data-cursor-zone={project.id}
-      className="relative border-b-2 border-ink"
+      className="relative border-b border-rule"
     >
       <div className="mx-auto max-w-[1400px] px-4 md:px-8 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
         {/* Art column */}
@@ -44,12 +44,12 @@ function ProjectSpread({ project, index }: { project: Project; index: number }) 
         >
           <div>
             <div className="flex flex-wrap items-center gap-3 mb-4">
-              <span className="mono text-[10px] text-muted">{project.year}</span>
-              <span className="h-px w-8 bg-ink" />
+              <span className="mono text-xs text-ink-soft">{project.year}</span>
+              <span className="h-px w-8 bg-rule" aria-hidden />
               {project.tags.map((t) => (
                 <span
                   key={t}
-                  className="mono text-[10px] border border-ink px-2 py-0.5"
+                  className="mono text-xs border border-rule rounded-full px-2.5 py-0.5 text-ink-soft"
                 >
                   {t}
                 </span>
@@ -61,7 +61,7 @@ function ProjectSpread({ project, index }: { project: Project; index: number }) 
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-10%" }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="display text-[clamp(2.5rem,8vw,6.5rem)] mb-3"
+              className="display text-[clamp(2.3rem,7.25vw,5.9rem)] mb-3"
             >
               {project.title}
             </motion.h2>
@@ -71,7 +71,7 @@ function ProjectSpread({ project, index }: { project: Project; index: number }) 
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-lg md:text-2xl text-ink-soft mb-6 max-w-2xl"
+              className="text-lg md:text-2xl text-ink-soft mb-6 max-w-[65ch]"
             >
               {project.subtitle}
             </motion.p>
@@ -81,18 +81,18 @@ function ProjectSpread({ project, index }: { project: Project; index: number }) 
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.15 }}
-              className="text-base md:text-lg leading-relaxed text-muted max-w-2xl"
+              className="text-base md:text-lg leading-relaxed text-ink-soft max-w-[65ch]"
             >
               {project.blurb}
             </motion.p>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-t border-ink pt-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-t border-rule pt-6">
             <div className="flex flex-wrap gap-2">
               {project.stack.map((s) => (
                 <span
                   key={s}
-                  className="mono text-[10px] bg-paper-2 px-2 py-1 border border-ink/20"
+                  className="mono text-xs bg-paper-secondary rounded px-2 py-1 border border-rule text-ink-soft"
                 >
                   {s}
                 </span>
@@ -106,7 +106,7 @@ function ProjectSpread({ project, index }: { project: Project; index: number }) 
                     target="_blank"
                     rel="noreferrer"
                     data-cursor="CODE ↗"
-                    className="display text-sm border-2 border-ink px-4 py-2 invert-hover inline-block"
+                    className="display text-sm border border-ink rounded px-4 py-2 min-h-[44px] inline-flex items-center invert-hover"
                   >
                     SOURCE ↗
                   </a>
@@ -119,14 +119,14 @@ function ProjectSpread({ project, index }: { project: Project; index: number }) 
                     target="_blank"
                     rel="noreferrer"
                     data-cursor="VISIT ↗"
-                    className="display text-sm border-2 border-ink bg-ink text-paper px-4 py-2 hover:bg-signal hover:border-signal transition-colors inline-block"
+                    className="display text-sm border border-ink rounded bg-ink text-paper px-4 py-2 min-h-[44px] inline-flex items-center hover:bg-accent hover:border-accent transition-colors"
                   >
                     LIVE ↗
                   </a>
                 </Magnetic>
               )}
               {!project.live && !project.github && (
-                <span className="mono text-[10px] text-muted self-center">
+                <span className="mono text-xs text-ink-soft self-center">
                   Private / local
                 </span>
               )}
@@ -151,14 +151,14 @@ export function Work() {
   return (
     <section id="work" className="relative">
       {/* Section masthead */}
-      <div className="border-b-2 border-ink bg-ink text-paper">
+      <div className="border-b border-rule bg-ink text-paper">
         <div className="mx-auto max-w-[1400px] px-4 md:px-8 py-10 md:py-14">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="mono text-[11px] text-paper/60 mb-3">
+              <p className="mono text-sm text-paper/70 mb-3">
                 SECTION 02 — SELECTED WORK
               </p>
-              <h2 className="display text-[clamp(2.5rem,10vw,7rem)]">
+              <h2 className="display text-[clamp(2.3rem,9vw,6.3rem)]">
                 SIX BUILDS
               </h2>
               <motion.div
@@ -167,7 +167,8 @@ export function Work() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                 style={{ transformOrigin: "left" }}
-                className="mt-4 h-[3px] max-w-[120px] bg-signal"
+                className="mt-4 h-[3px] max-w-[120px] bg-accent"
+                aria-hidden
               />
             </div>
             <p className="max-w-sm text-sm md:text-base text-paper/70 leading-relaxed">
@@ -178,32 +179,38 @@ export function Work() {
         </div>
       </div>
 
-      {/* Index strip */}
-      <div className="border-b-2 border-ink overflow-x-auto lg:sticky lg:top-[49px] z-30 bg-paper">
-        <div className="mx-auto max-w-[1400px] px-4 md:px-8 flex min-w-max md:min-w-0 md:flex-wrap">
-          {projects.map((p) => {
-            const isActive = activeProject === p.id;
-            return (
-              <a
-                key={p.id}
-                href={`#${p.id}`}
-                data-cursor="JUMP"
-                className={`group flex items-center gap-3 border-r border-ink px-4 py-4 transition-colors duration-300 ${
-                  isActive ? "bg-ink text-paper" : "hover:bg-ink hover:text-paper"
-                }`}
-              >
-                <span
-                  className={`mono text-[10px] ${
-                    isActive ? "text-paper/50" : "text-muted group-hover:text-paper/50"
+      {/* Index strip: horizontal scroll retained; edge fade + swipe cue on small screens */}
+      <div className="relative border-b border-rule lg:sticky lg:top-[60px] z-30 bg-paper">
+        <div className="overflow-x-auto" data-index-scroll>
+          <div className="mx-auto max-w-[1400px] px-4 md:px-8 flex min-w-max md:min-w-0 md:flex-wrap">
+            {projects.map((p) => {
+              const isActive = activeProject === p.id;
+              return (
+                <a
+                  key={p.id}
+                  href={`#${p.id}`}
+                  data-cursor="JUMP"
+                  aria-current={isActive ? "true" : undefined}
+                  className={`group flex items-center gap-3 border-r border-rule px-4 py-4 min-h-[44px] transition-colors duration-300 ${
+                    isActive
+                      ? "bg-ink text-paper shadow-[inset_0_-3px_0_var(--color-accent)]"
+                      : "hover:bg-ink hover:text-paper"
                   }`}
                 >
-                  {p.number}
-                </span>
-                <span className="display text-sm md:text-base">{p.title}</span>
-              </a>
-            );
-          })}
+                  <span
+                    className={`mono text-xs ${
+                      isActive ? "text-paper/60" : "text-ink-soft group-hover:text-paper/60"
+                    }`}
+                  >
+                    {p.number}
+                  </span>
+                  <span className="display text-sm md:text-base">{p.title}</span>
+                </a>
+              );
+            })}
+          </div>
         </div>
+        <div aria-hidden="true" className="index-fade pointer-events-none absolute inset-y-0 right-0 w-16 md:hidden" />
       </div>
 
       {projects.map((p, i) => (

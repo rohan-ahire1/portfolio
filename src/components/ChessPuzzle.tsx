@@ -115,8 +115,8 @@ export function ChessPuzzle() {
               aria-label={`${squareName(i)}${piece ? ` ${GLYPHS[piece]}` : ""}`}
               className={`relative flex items-center justify-center text-[clamp(1.2rem,3.2vw,1.9rem)] leading-none text-ink ${
                 light ? "bg-paper" : "bg-paper-2"
-              } ${isSelected ? "outline outline-2 -outline-offset-2 outline-signal" : ""} ${
-                isTarget ? "bg-signal/15" : ""
+              } ${isSelected ? "outline outline-2 -outline-offset-2 outline-accent" : ""} ${
+                isTarget ? "bg-accent/15" : ""
               }`}
             >
               {piece ? GLYPHS[piece] : ""}
@@ -134,7 +134,7 @@ export function ChessPuzzle() {
         )}
         {state === "solved" && (
           <div className="flex flex-wrap items-center gap-3">
-            <span className="mono text-[11px] bg-signal text-paper px-2 py-1">
+            <span className="mono text-[11px] bg-accent text-paper px-2 py-1">
               {puzzle.san} — MATE. NICELY DONE.
             </span>
             <a href="#chess-coach" data-cursor="READ" className="mono text-[10px] slash-link">

@@ -7,6 +7,13 @@ export function IntroWipe() {
   const [show, setShow] = useState(true);
 
   useEffect(() => {
+    // Background tabs throttle timers. Do not leave the intro covering the
+    // page when someone opens the portfolio and returns to it later.
+    if (document.visibilityState === "hidden") {
+      setShow(false);
+      return;
+    }
+
     const t = setTimeout(() => setShow(false), 1400);
     return () => clearTimeout(t);
   }, []);
@@ -28,7 +35,7 @@ export function IntroWipe() {
             className="display text-paper text-4xl md:text-6xl tracking-tight"
           >
             ROHAN
-            <span className="text-signal">.</span>
+            <span className="text-accent">.</span>
           </motion.div>
         </motion.div>
       )}

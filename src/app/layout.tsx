@@ -1,23 +1,23 @@
 import type { Metadata } from "next";
-import { Archivo_Black, Newsreader, Space_Mono } from "next/font/google";
+import { IBM_Plex_Mono, Source_Serif_4, Space_Grotesk } from "next/font/google";
 import { site } from "@/lib/content";
 import "./globals.css";
 
-const display = Archivo_Black({
-  weight: "400",
+const display = Space_Grotesk({
+  weight: ["500", "700"],
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
 });
 
-const body = Newsreader({
+const body = Source_Serif_4({
   subsets: ["latin"],
   variable: "--font-body",
   display: "swap",
 });
 
-const mono = Space_Mono({
-  weight: ["400", "700"],
+const mono = IBM_Plex_Mono({
+  weight: ["400", "500", "700"],
   subsets: ["latin"],
   variable: "--font-mono",
   display: "swap",

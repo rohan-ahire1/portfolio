@@ -48,7 +48,7 @@ export function FlagQuiz() {
                   done && isAnswer
                     ? "bg-ink text-paper"
                     : done && isPicked
-                      ? "bg-signal text-paper border-signal line-through"
+                      ? "bg-accent text-paper border-accent line-through"
                       : done
                         ? "opacity-40"
                         : "invert-hover"
@@ -69,7 +69,7 @@ export function FlagQuiz() {
             </span>
           ) : (
             <span className="mono text-[11px]">
-              <span className="bg-signal text-paper px-2 py-1">WRONG.</span>{" "}
+              <span className="bg-accent text-paper px-2 py-1">WRONG.</span>{" "}
               <a href="#flaggo" data-cursor="READ" className="slash-link">
                 STUDY MORE → FIG. 01
               </a>
