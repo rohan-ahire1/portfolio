@@ -1,27 +1,30 @@
 @import "tailwindcss";
 
 @theme {
-  /* Field Manual palette. Text-ink pairings all clear WCAG AA:
-     ink/paper ~15:1, ink-soft/paper ~9:1. Muted, rust, and status sit
-     near ~3.4–4.4:1 on paper, so they are reserved for large text
-     (>=24px / >=18.66px bold), non-text graphics, and UI chrome —
-     never for small body copy. */
-  --color-paper: #f4f1e9;
-  --color-paper-2: #e8ece8;
-  --color-paper-secondary: #e8ece8;
-  --color-ink: #16232b;
-  --color-ink-soft: #33414b;
-  --color-muted: #65727a;
-  --color-rule: #b8c1bd;
-  --color-accent: #d65b3f;
-  --color-status: #447a6c;
+  /* Signal Workshop: porcelain, ink, cobalt, and one citron signal.
+     Values are intentionally shared by every surface so the variant reads
+     as one authored visual system instead of a collection of themes. */
+  --color-paper: #f5f1e8;
+  --color-paper-2: #e5e9f0;
+  --color-paper-secondary: #e5e9f0;
+  --color-ink: #111827;
+  --color-ink-soft: #354256;
+  --color-muted: #59677a;
+  --color-rule: #b9c3d1;
+  --color-accent: #365cf5;
+  --color-cobalt: #365cf5;
+  --color-citron: #d9ff57;
+  --color-status: #365cf5;
+  --color-lab: #0f1a2b;
+  --color-lab-2: #18263c;
   --color-white: #fffdf8;
-  --color-inverse: #16232b;
-  --color-inverse-text: #f4f1e9;
+  --color-inverse: #111827;
+  --color-inverse-text: #f5f1e8;
 
-  --font-display: var(--font-display), "Space Grotesk", "Arial Narrow", sans-serif;
-  --font-body: var(--font-body), "Source Serif 4", Georgia, "Times New Roman", serif;
-  --font-mono: var(--font-mono), "IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
+  --font-display: var(--font-geist), "Geist", Arial, sans-serif;
+  --font-body: var(--font-geist), "Geist", Arial, sans-serif;
+  --font-editorial: var(--font-instrument), "Instrument Serif", Georgia, serif;
+  --font-mono: var(--font-mono-app), "IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
 
   --animate-marquee: marquee 28s linear infinite;
   --animate-marquee-rev: marquee-rev 32s linear infinite;
@@ -125,6 +128,14 @@ body {
   overflow-x: hidden;
 }
 
+body,
+button,
+input,
+textarea,
+select {
+  font-variant-numeric: tabular-nums;
+}
+
 /* Touch ergonomics */
 a,
 button {
@@ -161,15 +172,21 @@ button {
 .display {
   font-family: var(--font-display);
   font-weight: 700;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.035em;
   text-transform: uppercase;
-  line-height: 0.94;
+  line-height: 0.92;
 }
 
 .mono {
   font-family: var(--font-mono);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.045em;
   text-transform: uppercase;
+}
+
+.editorial {
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  letter-spacing: -0.015em;
 }
 
 /* Grain overlay */
@@ -179,7 +196,7 @@ button {
   position: fixed;
   inset: -20%;
   z-index: 50;
-  opacity: 0.045;
+  opacity: 0.025;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation: grain 6s steps(8) infinite;
   mix-blend-mode: multiply;
@@ -229,6 +246,12 @@ button {
   color: var(--color-paper);
 }
 
+.invert-hover:active,
+.signal-button:active,
+.signal-link:active {
+  transform: translateY(1px);
+}
+
 /* Link underline slash */
 .slash-link {
   position: relative;
@@ -256,7 +279,7 @@ button {
 
 /* Project index: restrained edge fade + swipe cue on small screens. */
 .index-fade {
-  background: linear-gradient(to left, var(--color-paper) 15%, transparent);
+  background: linear-gradient(to left, var(--color-paper) 16%, transparent);
 }
 
 /* Marquee pause */
@@ -367,13 +390,7 @@ button {
 
 /* Diagonal stripe bg */
 .stripes {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    transparent,
-    transparent 8px,
-    rgba(22, 35, 43, 0.045) 8px,
-    rgba(22, 35, 43, 0.045) 16px
-  );
+  background: var(--color-accent);
 }
 
 /* Clip reveal helper */
@@ -441,5 +458,657 @@ button {
   }
   .marquee-track:hover {
     animation-play-state: paused;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Signal Workshop art direction
+   The components keep the Field Manual information architecture. These
+   primitives change the material language: a porcelain canvas, cobalt
+   signals, technical rules, and dark lab surfaces for working software.
+   ------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+}
+
+::selection {
+  background: var(--color-cobalt);
+  color: var(--color-citron);
+}
+
+body {
+  background: var(--color-paper);
+}
+
+.signal-nav {
+  min-height: 64px;
+  background: color-mix(in srgb, var(--color-paper) 94%, transparent);
+  border-color: var(--color-rule);
+  box-shadow: 0 1px 0 rgb(17 24 39 / 0.035);
+}
+
+.signal-nav-inner {
+  min-height: 64px;
+}
+
+.signal-brand {
+  letter-spacing: -0.07em;
+}
+
+.signal-nav-links {
+  gap: 2.25rem;
+}
+
+.signal-nav-link {
+  letter-spacing: 0.08em;
+  transition: color 160ms ease;
+}
+
+.signal-nav-link:hover {
+  color: var(--color-cobalt);
+}
+
+.signal-availability {
+  border-color: var(--color-cobalt);
+  color: var(--color-ink);
+  letter-spacing: 0.035em;
+}
+
+.signal-availability:hover {
+  background: var(--color-cobalt);
+  color: var(--color-white);
+}
+
+.signal-status-dot {
+  background: var(--color-cobalt);
+  box-shadow: 0 0 0 3px rgb(54 92 245 / 0.12);
+}
+
+.signal-menu-button {
+  border-color: var(--color-ink);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.signal-menu-button:hover {
+  background: var(--color-cobalt);
+  border-color: var(--color-cobalt);
+  color: var(--color-white);
+}
+
+.signal-mobile-menu {
+  border-color: var(--color-ink);
+  background: var(--color-paper);
+  box-shadow: 0 20px 40px -28px rgb(17 24 39 / 0.42);
+}
+
+.signal-mobile-link {
+  letter-spacing: -0.055em;
+  font-size: clamp(2.25rem, 11vw, 4.25rem);
+  line-height: 0.9;
+  padding-block: 1.3rem;
+}
+
+.signal-mobile-link:hover {
+  background: var(--color-cool);
+  color: var(--color-ink);
+}
+
+.signal-mobile-availability {
+  color: var(--color-ink-soft);
+}
+
+.signal-hero {
+  background: var(--color-paper);
+}
+
+.signal-hero::before {
+  content: "";
+  position: absolute;
+  inset: 64px 0 auto auto;
+  width: min(28vw, 360px);
+  height: min(54vh, 460px);
+  border-left: 1px solid rgb(54 92 245 / 0.22);
+  border-bottom: 1px solid rgb(54 92 245 / 0.22);
+  background: var(--color-paper-2);
+  pointer-events: none;
+}
+
+.signal-hero-meta,
+.signal-hero-main,
+.signal-tool-summary {
+  position: relative;
+  z-index: 1;
+}
+
+.signal-hero-meta {
+  border-color: var(--color-rule);
+  color: var(--color-muted);
+  letter-spacing: 0.07em;
+}
+
+.signal-live-marker {
+  background: var(--color-cobalt);
+  box-shadow: 0 0 0 3px rgb(54 92 245 / 0.12);
+}
+
+.signal-name {
+  max-width: 9ch;
+  letter-spacing: -0.075em;
+  line-height: 0.86;
+}
+
+.signal-tagline {
+  text-wrap: balance;
+}
+
+.signal-hero-note {
+  letter-spacing: 0.04em;
+}
+
+.signal-button {
+  border-radius: 4px;
+  border-width: 1px;
+  letter-spacing: 0.03em;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.signal-button-primary {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+}
+
+.signal-button-primary:hover {
+  background: var(--color-cobalt);
+  border-color: var(--color-cobalt);
+}
+
+.signal-tool-band {
+  position: relative;
+  z-index: 1;
+  background: var(--color-lab);
+  border-color: var(--color-ink);
+}
+
+.signal-tool-band .marquee-track {
+  animation-duration: 28s;
+}
+
+.signal-tool-band .display {
+  letter-spacing: -0.045em;
+}
+
+.signal-tool-summary {
+  color: var(--color-muted);
+}
+
+.signal-work-heading {
+  background: var(--color-lab);
+  border-color: var(--color-ink);
+}
+
+.signal-work-heading h2 {
+  letter-spacing: -0.075em;
+}
+
+.signal-work-heading .bg-accent {
+  background: var(--color-citron);
+}
+
+.signal-project-index {
+  border-color: var(--color-rule);
+  background: var(--color-paper);
+}
+
+.signal-project-index a {
+  border-color: var(--color-rule);
+}
+
+.signal-project-index a[aria-current="true"] {
+  background: var(--color-cobalt);
+  color: var(--color-white);
+  box-shadow: inset 0 -3px 0 var(--color-citron);
+}
+
+.signal-project-index a:hover {
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+}
+
+.signal-project-index a[aria-current="true"]:hover {
+  background: var(--color-cobalt);
+  color: var(--color-white);
+}
+
+.signal-project {
+  background: var(--color-paper);
+  border-color: var(--color-rule);
+}
+
+.signal-project:nth-of-type(odd) {
+  background: color-mix(in srgb, var(--color-paper) 68%, var(--color-paper-2));
+}
+
+.signal-project-grid {
+  position: relative;
+}
+
+.signal-project-art {
+  position: relative;
+}
+
+.signal-project-visual {
+  border-color: var(--color-ink);
+  border-radius: 8px;
+  background: var(--color-paper-2);
+  box-shadow: 0 18px 44px -34px rgb(17 24 39 / 0.7);
+}
+
+.signal-art-canvas {
+  background: var(--color-paper-2);
+}
+
+.signal-art-canvas svg {
+  display: block;
+}
+
+.signal-art-caption {
+  border-color: var(--color-rule);
+  color: var(--color-muted);
+  letter-spacing: 0.08em;
+}
+
+.signal-project-art-meta {
+  color: var(--color-muted);
+  letter-spacing: 0.07em;
+}
+
+.signal-art-index {
+  color: var(--color-cobalt);
+}
+
+.signal-status-label {
+  color: var(--color-ink-soft);
+}
+
+.signal-project-title {
+  letter-spacing: -0.075em;
+}
+
+.signal-project-subtitle,
+.signal-about-bio {
+  color: var(--color-ink);
+}
+
+.signal-project-blurb,
+.signal-project-meta,
+.signal-project-footer {
+  color: var(--color-ink-soft);
+}
+
+.signal-project-footer {
+  border-color: var(--color-rule);
+}
+
+.signal-tag,
+.signal-tech {
+  border-radius: 3px;
+  border-color: var(--color-rule);
+}
+
+.signal-tech {
+  background: var(--color-paper-2);
+}
+
+.signal-project-accent {
+  height: 3px;
+  background: var(--color-cobalt);
+}
+
+.signal-live-insert {
+  border-color: var(--color-ink);
+  border-radius: 8px;
+  background: var(--color-lab);
+  box-shadow: 0 22px 50px -34px rgb(17 24 39 / 0.85);
+}
+
+.signal-live-bar {
+  min-height: 52px;
+  background: var(--color-lab);
+  border-color: rgb(229 233 240 / 0.2);
+  letter-spacing: 0.06em;
+}
+
+.signal-live-dot {
+  box-shadow: 0 0 0 3px rgb(217 255 87 / 0.14);
+}
+
+.signal-live-bar .slash-link:hover {
+  color: var(--color-citron);
+}
+
+.signal-live-bar button {
+  border-color: rgb(229 233 240 / 0.5);
+  color: var(--color-paper);
+}
+
+.signal-live-bar button:hover {
+  background: var(--color-cobalt);
+  border-color: var(--color-cobalt);
+}
+
+.signal-live-iframe {
+  background: var(--color-paper-2);
+}
+
+.signal-live-footer {
+  border-color: rgb(229 233 240 / 0.2);
+  background: var(--color-lab-2);
+  color: var(--color-paper-2);
+}
+
+.signal-live-trigger {
+  border-color: var(--color-ink);
+  border-radius: 4px;
+}
+
+.signal-about {
+  background: var(--color-paper);
+}
+
+.signal-about-aside {
+  border-right: 1px solid var(--color-rule);
+}
+
+.signal-rail-label,
+.signal-about-meta,
+.signal-about-content .mono {
+  letter-spacing: 0.07em;
+}
+
+.signal-section-title {
+  letter-spacing: -0.075em;
+}
+
+.signal-about-bio {
+  text-wrap: balance;
+}
+
+.signal-skills {
+  border-color: var(--color-rule);
+}
+
+.signal-skill-group {
+  background: transparent;
+  border-color: var(--color-rule);
+}
+
+.signal-skill-group p {
+  letter-spacing: 0.08em;
+}
+
+.signal-skill-group .display {
+  letter-spacing: -0.045em;
+}
+
+.signal-numbers {
+  background: var(--color-paper-2);
+}
+
+.signal-numbers-title {
+  letter-spacing: -0.06em;
+}
+
+.signal-stat-grid {
+  border-color: var(--color-rule);
+}
+
+.signal-stat {
+  background: var(--color-paper);
+}
+
+.signal-stat:nth-child(even) {
+  background: color-mix(in srgb, var(--color-paper) 70%, var(--color-paper-2));
+}
+
+.signal-stat-label {
+  letter-spacing: 0.08em;
+}
+
+.signal-stat-note {
+  color: var(--color-muted);
+  letter-spacing: 0.035em;
+}
+
+.signal-now {
+  background: var(--color-paper-2);
+}
+
+.signal-now-label {
+  background: var(--color-cobalt);
+  color: var(--color-white);
+}
+
+.signal-now .marquee-track {
+  animation-duration: 32s;
+}
+
+.signal-now .text-accent {
+  color: var(--color-cobalt);
+}
+
+.signal-contact {
+  background: var(--color-cobalt) !important;
+  color: var(--color-paper);
+}
+
+.signal-contact::before {
+  content: "";
+  position: absolute;
+  inset: auto -8vw 17rem auto;
+  width: min(46vw, 650px);
+  height: min(38vw, 520px);
+  background: var(--color-citron);
+  opacity: 0.16;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+
+.signal-contact > * {
+  position: relative;
+  z-index: 1;
+}
+
+.signal-contact-label {
+  color: var(--color-citron);
+  letter-spacing: 0.12em;
+}
+
+.signal-contact-title {
+  color: var(--color-white);
+  letter-spacing: -0.075em;
+  text-wrap: balance;
+}
+
+.signal-contact-copy {
+  color: rgb(255 253 248 / 0.88);
+}
+
+.signal-contact-email {
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.signal-contact-email:hover {
+  border-color: var(--color-white);
+  background: var(--color-white);
+}
+
+.signal-contact-github {
+  color: var(--color-white);
+}
+
+.signal-contact-github:hover {
+  border-color: var(--color-citron);
+  background: var(--color-citron);
+  color: var(--color-ink);
+}
+
+.signal-contact .border-rule,
+.signal-contact .border-t,
+.signal-contact .border-b,
+.signal-contact .md\:border-r {
+  border-color: rgb(255 253 248 / 0.28);
+}
+
+.signal-colophon {
+  color: rgb(255 253 248 / 0.74);
+}
+
+.signal-colophon-label {
+  color: var(--color-white);
+  letter-spacing: 0.1em;
+}
+
+.signal-colophon-label span {
+  background: var(--color-citron);
+}
+
+.signal-contact-footer {
+  color: rgb(255 253 248 / 0.78);
+  border-color: rgb(255 253 248 / 0.28);
+}
+
+.signal-contact-footer a:hover {
+  color: var(--color-citron);
+}
+
+.signal-contact .slash-link::after {
+  background: var(--color-citron);
+}
+
+.signal-contact .text-accent {
+  color: var(--color-citron);
+}
+
+.progress-bar {
+  height: 4px;
+  background: var(--color-citron);
+}
+
+@media (max-width: 767px) {
+  .signal-hero {
+    min-height: auto;
+  }
+
+  .signal-hero::before {
+    inset: 64px 0 auto auto;
+    width: 34vw;
+    height: 32vh;
+    opacity: 0.72;
+  }
+
+  .signal-hero-main {
+    padding-top: 3.25rem;
+    padding-bottom: 3.75rem;
+  }
+
+  .signal-name {
+    max-width: 8.5ch;
+    font-size: clamp(3.65rem, 17vw, 6rem);
+  }
+
+  .signal-tagline {
+    max-width: 19ch;
+  }
+
+  .signal-hero-actions {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .signal-hero-actions > .flex {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .signal-project-grid {
+    padding-top: 3.75rem;
+    padding-bottom: 3.75rem;
+  }
+
+  .signal-project-art {
+    order: 0;
+  }
+
+  .signal-project-copy {
+    order: 1;
+    gap: 2.5rem;
+  }
+
+  .signal-project-title {
+    font-size: clamp(2.7rem, 16vw, 4.6rem);
+  }
+
+  .signal-project-subtitle {
+    font-size: 2rem;
+  }
+
+  .signal-project-footer {
+    align-items: flex-start;
+  }
+
+  .signal-project-footer > div:last-child {
+    width: 100%;
+  }
+
+  .signal-project-footer > div:last-child .signal-button {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .signal-about-aside {
+    border-right: 0;
+    border-bottom: 1px solid var(--color-rule);
+    padding-bottom: 2rem;
+  }
+
+  .signal-skill-group {
+    padding: 1.25rem 0;
+  }
+
+  .signal-skills .signal-skill-group:nth-child(even) {
+    border-right: 0;
+  }
+
+  .signal-contact::before {
+    inset: auto -28vw 16rem auto;
+    width: 90vw;
+    height: 48vw;
+  }
+
+  .signal-contact-title {
+    font-size: clamp(3rem, 16vw, 5.6rem);
+  }
+
+  .signal-contact-email {
+    font-size: 0.9rem;
+    line-height: 1.15;
+  }
+}
+
+@media (min-width: 768px) {
+  .signal-project:nth-of-type(odd) .signal-project-art {
+    transform: translateY(1.5rem);
+  }
+
+  .signal-project:nth-of-type(even) .signal-project-art {
+    transform: translateY(-1rem);
   }
 }

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 type Status = { open: boolean; time: string };
 
-// NSE regular session: Mon–Fri 09:15–15:30 IST. Holidays not handled.
+// NSE regular session: Mon-Fri 09:15-15:30 IST. Holidays not handled.
 function nseStatus(): Status {
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Kolkata",

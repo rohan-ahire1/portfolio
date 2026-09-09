@@ -288,8 +288,8 @@ export function ProjectArt({
   if (!entry) return null;
   const { caption, Svg } = entry;
   return (
-    <div className="border border-rule rounded-lg bg-paper-2 flex flex-col overflow-hidden" data-cursor={`FIG. ${number}`}>
-      <div className="aspect-[4/3] lg:aspect-[4/5] overflow-hidden rounded-t-md">
+    <div className="signal-project-visual border border-rule rounded-lg bg-paper-2 flex flex-col overflow-hidden" data-cursor={`FIG. ${number}`}>
+      <div className="signal-art-canvas aspect-[4/3] lg:aspect-[4/5] overflow-hidden rounded-t-md">
         <svg
           viewBox="0 0 400 500"
           preserveAspectRatio="xMidYMid slice"
@@ -300,8 +300,8 @@ export function ProjectArt({
           <Svg accent={accent} />
         </svg>
       </div>
-      <div className="border-t border-rule px-3 py-2 mono text-xs text-ink-soft">
-        FIG. {number} — {caption}
+      <div className="signal-art-caption border-t border-rule px-3 py-2 mono text-xs text-ink-soft">
+        FIG. {number} / {caption}
       </div>
     </div>
   );

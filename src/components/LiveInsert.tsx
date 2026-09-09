@@ -3,7 +3,7 @@
 import { ProjectArt } from "@/components/ProjectArt";
 import type { Project } from "@/lib/content";
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * The project's art column: static FIG artwork with a "run live insert"
@@ -11,6 +11,25 @@ import { useEffect, useState } from "react";
  */
 export function LiveInsert({ project }: { project: Project }) {
   const [active, setActive] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const wasActive = useRef(false);
+
+  const closeInsert = () => {
+    setActive(false);
+  };
+
+  // The trigger is remounted after closing, so restore focus after React has
+  // committed the inactive state instead of racing the state update.
+  useEffect(() => {
+    if (!wasActive.current || active) {
+      wasActive.current = active;
+      return;
+    }
+
+    const focusTimer = window.setTimeout(() => triggerRef.current?.focus(), 400);
+    wasActive.current = false;
+    return () => window.clearTimeout(focusTimer);
+  }, [active]);
 
   // Keyboard users can dismiss the insert with Escape as well as the button.
   useEffect(() => {
@@ -27,7 +46,7 @@ export function LiveInsert({ project }: { project: Project }) {
       <div className="relative">
         <ProjectArt
           projectId={project.id}
-          accent={project.accent}
+          accent="var(--color-accent)"
           number={project.number}
         />
         <Overlays project={project} />
@@ -47,25 +66,25 @@ export function LiveInsert({ project }: { project: Project }) {
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             data-cursor-native
             role="region"
-            aria-label={`${project.title} — live demo`}
-            className="border border-rule rounded-lg bg-paper flex flex-col overflow-hidden shadow-[0_16px_40px_-24px_rgba(22,35,43,0.45)]"
+            aria-label={`${project.title}: live demo`}
+            className="signal-live-insert border border-rule rounded-lg bg-paper flex flex-col overflow-hidden shadow-[0_16px_40px_-24px_rgba(17,24,39,0.32)]"
           >
-            <div className="flex items-center justify-between gap-3 border-b border-rule px-3 py-2 mono text-xs">
-              <span className="flex items-center gap-2 text-ink">
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent animate-pulse" />
-                LIVE INSERT — {project.title}
+            <div className="signal-live-bar flex items-center justify-between gap-3 border-b border-rule px-3 py-2 mono text-xs">
+              <span className="flex items-center gap-2 text-paper">
+                <span className="signal-live-dot inline-block h-1.5 w-1.5 rounded-full bg-citron animate-pulse" />
+                LIVE INSERT / {project.title}
               </span>
               <span className="flex items-center gap-3">
                 <a
                   href={project.demo}
                   target="_blank"
                   rel="noreferrer"
-                  className="slash-link text-muted"
+                  className="slash-link text-paper/70"
                 >
                   OPEN FULL ↗
                 </a>
                 <button
-                  onClick={() => setActive(false)}
+                  onClick={closeInsert}
                   className="border border-ink rounded px-1.5 py-0.5 min-h-[44px] min-w-[44px] inline-flex items-center justify-center invert-hover"
                   aria-label="Close live insert"
                 >
@@ -75,11 +94,11 @@ export function LiveInsert({ project }: { project: Project }) {
             </div>
             <iframe
               src={project.demo}
-              title={`${project.title} — live demo`}
-              className="w-full aspect-[4/3] lg:aspect-[4/5] bg-paper-2"
+              title={`${project.title}: live demo`}
+              className="signal-live-iframe w-full aspect-[4/3] lg:aspect-[4/5] bg-paper-2"
               sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
             />
-            <div className="border-t border-rule px-3 py-2 mono text-xs text-ink-soft">
+            <div className="signal-live-footer border-t border-rule px-3 py-2 mono text-xs text-ink-soft">
               THE REAL APP, RUNNING IN THE PAGE. NOT A VIDEO.
             </div>
           </motion.div>
@@ -93,15 +112,16 @@ export function LiveInsert({ project }: { project: Project }) {
           >
             <ProjectArt
               projectId={project.id}
-              accent={project.accent}
+              accent="var(--color-accent)"
               number={project.number}
             />
             <button
+              ref={triggerRef}
               onClick={() => setActive(true)}
               data-cursor="PLAY ▶"
-              className="display mt-2 w-full border border-ink rounded-md bg-ink text-paper px-4 py-3 min-h-[44px] text-sm md:text-base hover:bg-accent hover:border-accent transition-colors duration-300"
+              className="signal-live-trigger display mt-2 w-full border border-ink rounded-md bg-ink text-paper px-4 py-3 min-h-[44px] text-sm md:text-base hover:bg-accent hover:border-accent transition-colors duration-300"
             >
-              <span aria-hidden>▶</span> RUN LIVE INSERT — TRY {project.title}
+              <span aria-hidden>▶</span> RUN LIVE INSERT / TRY {project.title}
             </button>
             <Overlays project={project} />
           </motion.div>
@@ -114,22 +134,9 @@ export function LiveInsert({ project }: { project: Project }) {
 function Overlays({ project }: { project: Project }) {
   return (
     <>
-      <span
-        className="num-wash absolute -top-6 -left-1 md:-top-8 md:-left-2 z-10"
-        style={{ color: project.accent }}
-        aria-hidden
-      >
-        {project.number}
-      </span>
-      <div
-        className="absolute top-3 right-3 mono text-xs px-2.5 py-1 border rounded-full bg-paper"
-        style={{
-          borderColor: project.accent,
-          // Same hue as the project accent, deepened to hold AA on paper.
-          color: `color-mix(in srgb, ${project.accent} 72%, black)`,
-        }}
-      >
-        {project.status}
+      <div className="signal-project-art-meta mt-3 flex items-center justify-between gap-3 mono text-xs text-ink-soft">
+        <span className="signal-art-index">FIG. {project.number}</span>
+        <span className="signal-status-label">{project.status}</span>
       </div>
     </>
   );

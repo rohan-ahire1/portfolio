@@ -135,7 +135,7 @@ export function ChessPuzzle() {
         {state === "solved" && (
           <div className="flex flex-wrap items-center gap-3">
             <span className="mono text-[11px] bg-accent text-paper px-2 py-1">
-              {puzzle.san} — MATE. NICELY DONE.
+              {puzzle.san} / MATE. NICELY DONE.
             </span>
             <a href="#chess-coach" data-cursor="READ" className="mono text-[10px] slash-link">
               YOUR GAMES HAVE PATTERNS TOO → FIG. 02

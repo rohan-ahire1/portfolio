@@ -4,16 +4,13 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 
 export function IntroWipe() {
-  const [show, setShow] = useState(true);
+  const [show, setShow] = useState(
+    () => typeof document === "undefined" || document.visibilityState !== "hidden",
+  );
 
   useEffect(() => {
     // Background tabs throttle timers. Do not leave the intro covering the
     // page when someone opens the portfolio and returns to it later.
-    if (document.visibilityState === "hidden") {
-      setShow(false);
-      return;
-    }
-
     const t = setTimeout(() => setShow(false), 1400);
     return () => clearTimeout(t);
   }, []);
@@ -22,7 +19,7 @@ export function IntroWipe() {
     <AnimatePresence>
       {show && (
         <motion.div
-          className="fixed inset-0 z-[200] flex items-center justify-center bg-ink pointer-events-none"
+          className="signal-intro fixed inset-0 z-[200] flex items-center justify-center bg-ink pointer-events-none"
           initial={{ y: 0 }}
           exit={{ y: "-100%" }}
           transition={{ duration: 0.85, ease: [0.76, 0, 0.24, 1] }}

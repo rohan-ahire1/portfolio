@@ -19,7 +19,7 @@ export function Games() {
         <div className="flex flex-wrap items-end justify-between gap-4 mb-8 md:mb-12">
           <div>
             <p className="mono text-[11px] text-muted mb-3">
-              SECTION 05 — THE GAMES PAGE
+              THE GAMES PAGE
             </p>
             <h2 className="display text-[clamp(2.5rem,8vw,5rem)]">
               DAILY

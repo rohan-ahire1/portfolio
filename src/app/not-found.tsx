@@ -4,7 +4,7 @@ export default function NotFound() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center px-4 text-center">
       <p className="mono text-xs text-ink-soft mb-4">
-        VOL. 01 — PAGE UNACCOUNTED FOR
+        VOL. 01 / PAGE UNACCOUNTED FOR
       </p>
       <h1 className="display text-[clamp(4.5rem,23vw,16rem)] text-ink leading-none">
         4<span className="text-accent">0</span>4
