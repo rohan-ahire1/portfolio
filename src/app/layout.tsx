@@ -1,25 +1,23 @@
 import type { Metadata } from "next";
-import { Archivo_Black, Newsreader, Space_Mono } from "next/font/google";
+import { Bricolage_Grotesque, JetBrains_Mono, Onest } from "next/font/google";
 import { site } from "@/lib/content";
 import "./globals.css";
 
-const display = Archivo_Black({
-  weight: "400",
+const word = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-display",
+  variable: "--font-bricolage",
   display: "swap",
 });
 
-const body = Newsreader({
+const ui = Onest({
   subsets: ["latin"],
-  variable: "--font-body",
+  variable: "--font-onest",
   display: "swap",
 });
 
-const mono = Space_Mono({
-  weight: ["400", "700"],
+const code = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-jetbrains",
   display: "swap",
 });
 
@@ -27,13 +25,13 @@ const siteUrl = "https://rohanahire.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Rohan Ahire — Builder · Systems · Product",
+  title: "Rohan Ahire — Full-stack · AI engineer",
   description:
-    "Personal portfolio: Flaggo, Coachmate, Multibagger, Extracta, WhatsApp Cleaner, Clenow NSE. Games, quant, AI, mobile.",
+    "Full-stack and AI engineer at Pattern. Selected work: Recoup, Pointer, Scoutline, Multibagger, Flaggo. Open to remote roles.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Rohan Ahire — Builder",
-    description: "Six selected builds — games, quant, AI, mobile.",
+    title: "Rohan Ahire — Full-stack · AI engineer",
+    description: "Seven projects you can run in the browser, plus three years of work at Pattern.",
     type: "website",
     url: siteUrl,
     siteName: "Rohan Ahire",
@@ -42,14 +40,14 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "Rohan Ahire — Builder · Systems · Product",
+        alt: "Rohan Ahire — Full-stack · AI engineer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rohan Ahire — Builder",
-    description: "Six selected builds — games, quant, AI, mobile.",
+    title: "Rohan Ahire — Full-stack · AI engineer",
+    description: "Seven projects you can run in the browser, plus three years of work at Pattern.",
     images: ["/og.png"],
   },
 };
@@ -65,14 +63,15 @@ const personJsonLd = {
   description: site.tagline,
   sameAs: [site.github, site.linkedin],
   knowsAbout: [
-    "Next.js",
     "TypeScript",
+    "React",
+    "Next.js",
+    "Node.js",
     "Python",
-    "Polars",
-    "Rust",
-    "React Native",
-    "Quantitative trading",
-    "Chess engines",
+    "PostgreSQL",
+    "Stripe",
+    "Model Context Protocol",
+    "LLM agents",
   ],
 };
 
@@ -82,8 +81,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
-      <body className="grain antialiased">
+    <html lang="en" className={`${word.variable} ${ui.variable} ${code.variable}`}>
+      <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}

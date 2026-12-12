@@ -1,31 +1,25 @@
-import { About } from "@/components/About";
-import { ConsoleNote } from "@/components/ConsoleNote";
-import { Contact } from "@/components/Contact";
-import { Cursor } from "@/components/Cursor";
-import { Hero } from "@/components/Hero";
-import { IntroWipe } from "@/components/IntroWipe";
-import { Nav } from "@/components/Nav";
-import { Now } from "@/components/Now";
-import { Numbers } from "@/components/Numbers";
-import { ScrollProgress } from "@/components/ScrollProgress";
-import { Work } from "@/components/Work";
+import { Desktop } from "@/components/desktop/Desktop";
+import { contactHref, projects, site } from "@/lib/content";
 
 export default function Home() {
   return (
     <>
-      <IntroWipe />
-      <Cursor />
-      <ConsoleNote />
-      <ScrollProgress />
-      <Nav />
-      <main>
-        <Hero />
-        <Work />
-        <About />
-        <Numbers />
-        <Now />
-        <Contact />
-      </main>
+      <Desktop />
+      <noscript>
+        <main className="doc" style={{ background: "#f3f2ee", maxWidth: 760, margin: "48px auto", borderRadius: 10 }}>
+          <h2>{site.name}</h2>
+          <p className="doc-lede">{site.bio}</p>
+          {projects.map((p) => (
+            <p key={p.id}>
+              <b>{p.name}</b> — {p.subtitle}. {p.live && <a href={p.live}>{p.live}</a>}
+            </p>
+          ))}
+          <p>
+            <a href={site.resume}>Resume (PDF)</a> · <a href={contactHref}>{site.email}</a> ·{" "}
+            <a href={site.linkedin}>LinkedIn</a> · <a href={site.github}>GitHub</a>
+          </p>
+        </main>
+      </noscript>
     </>
   );
 }

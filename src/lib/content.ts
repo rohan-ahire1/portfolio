@@ -10,131 +10,175 @@ export type Project = {
   status: string;
   github?: string;
   live?: string;
-  /** URL of the running app to embed as a live insert. TODO(rohan): swap localhost for deployed URLs. */
+  /** URL of the running app to embed as a live insert. */
   demo?: string;
+  /** Screenshot shown as the window's poster until the live app runs. */
+  image?: string;
+  /** Phone-sized screenshot, for projects shown in a phone frame. */
+  mobileImage?: string;
+  /** Screen recording (mp4), shown in the case panel when supplied. */
+  video?: string;
+  /** Window chrome: a browser window or a phone. */
+  frame?: "browser" | "phone";
+  /** Display name in title case, for window titles and icon labels. */
+  name: string;
   accent: string;
 };
 
 export const site = {
   name: "Rohan Ahire",
   handle: "ROHAN",
-  role: "Builder · Systems · Product",
-  location: "India · Remote",
-  email: "rohanahire1607@gmail.com",
+  role: "Full-stack · AI engineer",
+  location: "Mumbai, India · Remote",
+  email: "ahirerohan3.14@gmail.com",
   github: "https://github.com/rohan-ahire1",
-  linkedin: "https://linkedin.com/in/rohanahire",
-  tagline: "I build trading systems, games, and AI tools — end to end, solo.",
-  bio: "I'm an engineer who takes ideas all the way from first commit to something people can use. Right now that means a scanner for Indian stock markets, a geography game with daily challenges, and a chess coach that reads your games. Small tools, done properly.",
-  availability: "Open to interesting work",
+  linkedin: "https://linkedin.com/in/rohan-ahire1",
+  resume: "/resume.pdf",
+  tagline: "I build SaaS products and AI tools end to end: payments, data pipelines, and agents that do real work.",
+  bio: "I'm a full-stack engineer at Pattern. Over three years I've built billing and payments for 48+ brands, a commission system for 67,000+ ambassadors, a creator platform for 1,200+ TikTok creators, and AI tooling: a read-only database MCP server that lets the team's AI agents query data safely, an MCP chat that lets support dig into incidents alone, and a pipeline that triages errors and opens fixes. Outside work I ship small products of my own, start to finish.",
+  availability: "Open to remote roles",
+  /** Portrait for the README window; supplied later. */
+  photo: undefined as string | undefined,
 };
 
 export const contactHref =
-  `mailto:${site.email}?subject=${encodeURIComponent("Project inquiry — via rohanahire.com")}`;
+  `mailto:${site.email}?subject=${encodeURIComponent("Hello — via rohanahire.com")}`;
 
 export const marquee = [
-  "NEXT.JS",
-  "PYTHON",
   "TYPESCRIPT",
-  "POLARS",
-  "RUST",
-  "REACT NATIVE",
-  "SUPABASE",
-  "STOCKFISH",
+  "REACT",
+  "NEXT.JS",
+  "NODE.JS",
+  "PYTHON",
+  "POSTGRES",
+  "STRIPE",
+  "MCP",
+  "LLM AGENTS",
+  "ELASTICSEARCH",
   "DUCKDB",
-  "FRAMER",
-  "EXPO",
-  "FASTAPI",
+  "REMOTION",
 ];
 
 export const projects: Project[] = [
   {
-    id: "flaggo",
+    id: "recoup",
     number: "01",
-    title: "FLAGGO",
-    subtitle: "Geography, one round at a time",
+    title: "RECOUP",
+    name: "Recoup",
+    subtitle: "Getting small unpaid invoices paid",
     blurb:
-      "A geography game with flag, capital, map, arcade, and daily-challenge modes. Spaced repetition decides what you see next, so the countries you miss keep coming back until they stick. Leaderboards and friend challenges for the competitive; works offline as a PWA.",
-    tags: ["Game", "PWA", "Education"],
-    stack: ["Vite", "React", "TypeScript", "Supabase", "Tailwind"],
-    year: "2025–26",
-    status: "Active",
-    live: "https://flaggo.rohanahire.com",
-    demo: "https://flaggo.rohanahire.com",
-    accent: "#E10600",
+      "Collections software for small businesses. A reminder engine decides who to nudge next and stops the moment someone pays, replies, promises, or disputes. Customers pay in full or on a plan through Stripe, texts go out over Twilio, and Claude reads the replies. Runs as a demo with sample data.",
+    tags: ["SaaS", "Payments", "AI"],
+    stack: ["Next.js", "TypeScript", "SQLite", "Stripe", "Twilio", "Claude API"],
+    year: "2026",
+    status: "Demo",
+    live: "https://recoup.rohanahire.com/explore",
+    image: "/work/recoup.jpg",
+    accent: "#0F6B5C",
   },
   {
-    id: "chess-coach",
+    id: "pointer",
     number: "02",
-    title: "COACHMATE",
-    subtitle: "A chess coach that reads your games",
+    title: "POINTER",
+    name: "Pointer",
+    subtitle: "Interview patterns you can watch and run",
     blurb:
-      "Type a Chess.com username and get a plain-English report on the mistakes you keep repeating — then drill those exact positions, or play a bot tuned to your level. Stockfish runs in the browser, so your games never leave your device; only the patterns do. Free, mobile-first.",
-    tags: ["AI", "Chess", "WASM"],
-    stack: ["Next.js", "Stockfish", "chess.js", "OpenRouter"],
+      "A free course on the 15 patterns behind most coding-interview problems. Each lesson has a one-minute animated explainer made in Remotion and a visualizer that steps through the real algorithm, line by line. ⌘K search, progress saved on your device, works on a phone.",
+    tags: ["Education", "Interactive", "Video"],
+    stack: ["Next.js 16", "React 19", "TypeScript", "Remotion", "Vitest"],
     year: "2026",
-    status: "Shipped",
-    accent: "#1A4D2E",
+    status: "Live",
+    live: "https://pointer.rohanahire.com",
+    image: "/work/pointer.jpg",
+    accent: "#C9541A",
+  },
+  {
+    id: "scoutline",
+    number: "03",
+    title: "SCOUTLINE",
+    name: "Scoutline",
+    subtitle: "Finds and scores sales leads",
+    blurb:
+      "A research engine that discovers local businesses, crawls their sites for verified emails, and scores each lead with a rule engine plus an LLM review of a screenshot of the site. A web service and a worker share a job queue with retries and timeouts; discovery runs every night on its own.",
+    tags: ["AI", "Data", "Automation"],
+    stack: ["Node.js", "Express", "React", "SQLite", "OpenAI", "Headless Chrome"],
+    year: "2026",
+    status: "Private",
+    accent: "#3A3A8C",
   },
   {
     id: "multibagger",
-    number: "03",
+    number: "04",
     title: "MULTIBAGGER",
-    subtitle: "Daily swing-trade scanner for Indian stocks",
+    name: "Multibagger",
+    subtitle: "Stock research with live paper trading",
     blurb:
-      "A daily scanner that watches every NSE stock for one specific setup: the Minervini-style swing entry. It pulls prices each evening, runs the signals in Polars, and pings Telegram only when something is actually worth a look. No dashboard-watching, no noise.",
-    tags: ["Quant", "Markets", "CLI"],
-    stack: ["Python", "Polars", "DuckDB", "FastAPI", "React"],
-    year: "2026",
-    status: "Active",
+      "A research platform for Indian stocks, built on versioned NSE data. Every strategy has to pass walk-forward and holdout tests before it counts, and most don't. The few that survive run as daily paper-trading books on a server, with alerts to my phone.",
+    tags: ["Quant", "Data", "Backtest"],
+    stack: ["Python", "DuckDB", "Parquet", "Polars", "systemd"],
+    year: "2025–26",
+    status: "Running",
     accent: "#0B3D91",
   },
   {
-    id: "extracta",
-    number: "04",
-    title: "EXTRACTA",
-    subtitle: "Documents in, structured data out",
-    blurb:
-      "A demo of what document extraction should feel like: drop in an invoice or a resume and watch it become editable, confidence-scored fields. The AI path is mocked on purpose — this one exists to get the product experience right, not the plumbing.",
-    tags: ["AI Demo", "Docs", "Product"],
-    stack: ["Next.js", "Framer Motion", "Three.js", "Tailwind"],
-    year: "2025",
-    status: "Demo",
-    accent: "#5B2C6F",
-  },
-  {
-    id: "whatsapp-cleaner",
+    id: "flaggo",
     number: "05",
-    title: "WA CLEANER",
-    subtitle: "Duplicate media, safely deleted",
+    title: "FLAGGO",
+    name: "Flaggo",
+    subtitle: "Learn every flag, and remember them",
     blurb:
-      "An Android app that finds the duplicate photos and forgotten large files eating your storage, then deletes them safely — with trash and undo. Built on Android's own storage framework, so it only ever touches the folders you pick.",
-    tags: ["Mobile", "Android", "Utility"],
-    stack: ["Expo", "React Native", "Room", "Kotlin module"],
-    year: "2025",
-    status: "Built",
-    accent: "#0D7377",
+      "A flag-learning app. Four focused stages introduce 50 flags at a time, and spaced repetition brings your mistakes back until they stick. A daily challenge, no sign-up, short rounds, and it works offline as a PWA.",
+    tags: ["Game", "PWA", "Education"],
+    stack: ["Vite", "React", "TypeScript", "Supabase", "Tailwind"],
+    year: "2025–26",
+    status: "Live",
+    live: "https://flaggo.rohanahire.com",
+    demo: "https://flaggo.rohanahire.com",
+    image: "/work/flaggo.jpg",
+    mobileImage: "/work/flaggo-m.jpg",
+    frame: "phone",
+    accent: "#E10600",
   },
   {
-    id: "clenow",
+    id: "kokeandstone",
     number: "06",
-    title: "CLENOW NSE",
-    subtitle: "Momentum investing, tested then traded",
+    title: "KOKE & STONE",
+    name: "Koke & Stone",
+    subtitle: "Concept site for a moss-garden studio",
     blurb:
-      "Andreas Clenow's momentum rules, adapted for Indian equities: rank the Nifty universe by trend strength, size positions by volatility, rebalance monthly. Backtested across a decade of data, now producing live signals through a broker API.",
-    tags: ["Quant", "Backtest", "Live"],
-    stack: ["Python", "yfinance", "Dhan API", "Pandas"],
-    year: "2025–26",
-    status: "Research",
-    accent: "#C45C26",
+      "A website concept for a small garden-design studio. Full-bleed imagery, a WebGL layer with drifting spores, and slow, quiet motion. Hand-written HTML, CSS, and JavaScript, with no framework.",
+    tags: ["Web design", "Motion", "WebGL"],
+    stack: ["HTML", "CSS", "JavaScript", "WebGL"],
+    year: "2026",
+    status: "Concept",
+    live: "https://kokeandstone.rohanahire.com",
+    image: "/work/koke.jpg",
+    accent: "#B5541E",
+  },
+  {
+    id: "tideandtimber",
+    number: "07",
+    title: "TIDE & TIMBER",
+    name: "Tide & Timber",
+    subtitle: "Concept site for a slow-travel journal",
+    blurb:
+      "A website concept for a travel journal, laid out like a desk covered in paper: a journal cover, story cards, handwritten notes, a compass and a camera. Built as a React app with a hand-made, tactile feel.",
+    tags: ["Web design", "Motion", "Editorial"],
+    stack: ["Vite", "React", "TypeScript"],
+    year: "2026",
+    status: "Concept",
+    live: "https://tideandtimber.rohanahire.com",
+    image: "/work/tide.jpg",
+    accent: "#1F3F6E",
   },
 ];
 
 export const now = [
-  "SHIPPING FLAGGO DAILY CHALLENGES",
-  "TUNING MULTIBAGGER SIGNALS",
-  "COACHMATE BOT DIFFICULTY MODES",
-  "READING: CLENOW — STOCKS ON THE MOVE",
-  "EXPLORING WASM ENGINES",
+  "Building livestream analytics at Pattern",
+  "5th of 60+ teams, Pattern Innovation Cup 2026",
+  "Adding lessons to Pointer",
+  "Running Multibagger paper books",
+  "Open to remote roles, US / EU",
 ];
 
 export type Stat = {
@@ -145,14 +189,12 @@ export type Stat = {
   decimals?: number;
 };
 
-// TODO(rohan): replace commits/repos/rating/cagr with real numbers.
-// Token count is real — refresh with `python3 scripts/token_stats.py`.
 export const stats: Stat[] = [
-  { value: 3.29, suffix: "B", decimals: 2, label: "LLM TOKENS", note: "claude + codex, work & personal" },
-  { value: 700, suffix: "+", label: "COMMITS", note: "last 12 months" },
-  { value: 24, suffix: "", label: "PUBLIC REPOS", note: "github" },
-  { value: 1600, suffix: "", label: "RAPID RATING", note: "chess.com" },
-  { value: 18, suffix: "%", label: "BACKTEST CAGR", note: "clenow nse, 2015–25" },
+  { value: 3, suffix: "", label: "YEARS AT PATTERN", note: "SE I → SE II" },
+  { value: 67, suffix: "K+", label: "AMBASSADORS", note: "on the commission system I built" },
+  { value: 1.2, suffix: "K+", decimals: 1, label: "CREATORS ONBOARDED", note: "NextWave creator platform" },
+  { value: 48, suffix: "+", label: "BRANDS BILLED", note: "billing + payments" },
+  { value: 120, suffix: "×", label: "FASTER QUERY", note: "~60s → 0.5s with indexes" },
 ];
 
 export type ChessPuzzle = {
@@ -231,8 +273,8 @@ export const flagQuestions: FlagQuestion[] = [
 ];
 
 export const skills = [
-  { group: "Product", items: ["Next.js", "React", "Expo", "Vite", "Tailwind"] },
-  { group: "Systems", items: ["Python", "TypeScript", "Rust", "FastAPI", "Node"] },
-  { group: "Data", items: ["Polars", "DuckDB", "Parquet", "SQL", "Optuna"] },
-  { group: "AI", items: ["OpenRouter", "Claude", "GPT", "RAG", "WASM engines"] },
+  { group: "Product", items: ["TypeScript", "React", "Next.js", "Node.js", "Tailwind"] },
+  { group: "Data", items: ["Python", "PostgreSQL", "Elasticsearch", "DuckDB", "SQL"] },
+  { group: "AI", items: ["MCP servers", "LLM agents", "Claude API", "OpenAI API", "Claude Code"] },
+  { group: "Payments & APIs", items: ["Stripe", "Plaid", "Shopify", "Twilio", "Salesforce"] },
 ];
