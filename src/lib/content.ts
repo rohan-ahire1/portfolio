@@ -15,21 +15,67 @@ export type Project = {
   accent: string;
 };
 
+export type CaseStudy = {
+  id: string;
+  title: string;
+  type: string;
+  year: string;
+  description: string;
+  role: string;
+  focus: string;
+  image: string;
+  imageAlt: string;
+  note: string;
+  href?: string;
+  linkLabel?: string;
+};
+
 export const site = {
   name: "Rohan Ahire",
   handle: "ROHAN",
-  role: "Builder · Systems · Product",
-  location: "India · Remote",
+  role: "Websites · Systems · Product",
+  location: "India / Remote",
   email: "rohanahire1607@gmail.com",
   github: "https://github.com/rohan-ahire1",
   linkedin: "https://linkedin.com/in/rohanahire",
-  tagline: "I build trading systems, games, and AI tools — end to end, solo.",
-  bio: "I'm an engineer who takes ideas all the way from first commit to something people can use. Right now that means a scanner for Indian stock markets, a geography game with daily challenges, and a chess coach that reads your games. Small tools, done properly.",
-  availability: "Open to interesting work",
+  tagline: "I design and build clear websites for service businesses.",
+  bio: "I make it easier for people to understand what you do, trust the work, and take the next step. I also build products end to end, so the details behind the page get the same care as the first impression.",
+  availability: "Available for website work",
 };
 
 export const contactHref =
-  `mailto:${site.email}?subject=${encodeURIComponent("Project inquiry — via rohanahire.com")}`;
+  `mailto:${site.email}?subject=${encodeURIComponent("Website improvement idea via rohanahire.com")}`;
+
+export const caseStudies: CaseStudy[] = [
+  {
+    id: "scoutline",
+    title: "Scoutline",
+    type: "Personal product",
+    year: "2026",
+    description:
+      "A working workspace for turning a list of businesses into a reviewable outreach pipeline. Research, qualification, and follow-up live in one place.",
+    role: "Product design and full-stack build",
+    focus: "Make a complex workflow easy to act on",
+    image: "/work/scoutline-overview.png",
+    imageAlt:
+      "Scoutline overview showing a client workspace, research funnel, quick actions, and top opportunities",
+    note: "A real personal product. The screen shown is from the working app.",
+  },
+  {
+    id: "high-altitude-electric",
+    title: "High Altitude Electric",
+    type: "Service-business concept",
+    year: "2026",
+    description:
+      "An independent redesign concept for an electrical service business. The first screen leads with the service area, a clear promise, and a direct call to action.",
+    role: "Content structure, interface, and front-end concept",
+    focus: "Make the service easy to understand at a glance",
+    image: "/work/high-altitude-electric.png",
+    imageAlt:
+      "High Altitude Electric redesign concept showing a dark hero, mountain image, service promise, and contact actions",
+    note: "Independent concept by Rohan Ahire. Not the live website or a client endorsement.",
+  },
+];
 
 export const marquee = [
   "NEXT.JS",

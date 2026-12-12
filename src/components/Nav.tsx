@@ -1,8 +1,7 @@
 "use client";
 
 import { contactHref, site } from "@/lib/content";
-import { useActiveSection } from "@/lib/useActiveSection";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
 const links = [
@@ -12,74 +11,83 @@ const links = [
   { href: "#contact", label: "Contact" },
 ];
 
-const sectionIds = ["work", "about", "now", "contact"];
+function ThemeToggle() {
+  const [dark, setDark] = useState(false);
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem("portfolio-theme");
+    const next = saved
+      ? saved === "dark"
+      : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = next ? "dark" : "light";
+  }, []);
+
+  const toggle = () => {
+    const next = !dark;
+    document.documentElement.dataset.theme = next ? "dark" : "light";
+    window.localStorage.setItem("portfolio-theme", next ? "dark" : "light");
+    setDark(next);
+  };
+
+  return (
+    <button
+      type="button"
+      className="theme-toggle"
+      onClick={toggle}
+      aria-label="Toggle light and dark mode"
+    >
+      <span aria-hidden="true">{dark ? "LIGHT" : "DARK"}</span>
+    </button>
+  );
+}
 
 export function Nav() {
-  const { scrollY } = useScroll();
-  const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
-  const active = useActiveSection(sectionIds);
-
-  useMotionValueEvent(scrollY, "change", (y) => {
-    setSolid(y > 40);
-  });
 
   useEffect(() => {
     if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
     document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
   return (
-    <motion.header
-      initial={{ y: -40, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-      className={`fixed top-0 inset-x-0 z-40 border-b border-rule transition-colors duration-300 ${
-        solid || open ? "bg-paper" : "bg-transparent"
-      }`}
-    >
-      <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-4 py-2 md:px-8">
-        <a href="#top" className="display text-xl tracking-tight md:text-2xl">
-          {site.handle}
-          <span className="text-accent">.</span>
+    <header className="site-nav">
+      <div className="site-nav-inner shell">
+        <a href="#top" className="wordmark" aria-label="Back to top">
+          <span aria-hidden="true">RA</span>
+          <strong>{site.name}</strong>
         </a>
 
-        <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              data-cursor="JUMP"
-              aria-current={active === l.href.slice(1) ? "true" : undefined}
-              className={`mono text-sm text-ink slash-link ${
-                active === l.href.slice(1) ? "slash-link-active" : ""
-              }`}
-            >
-              {l.label}
+        <nav aria-label="Primary" className="desktop-nav">
+          {links.map((link) => (
+            <a key={link.href} href={link.href} className="nav-link">
+              {link.label}
             </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
-          <a
-            href={contactHref}
-            data-cursor="WRITE"
-            className="mono hidden sm:inline-flex items-center gap-2 text-sm border border-ink rounded px-3 py-1.5 min-h-[44px] invert-hover"
-          >
-            <span aria-hidden className="inline-block h-2 w-2 rounded-full bg-status" />
-            {site.availability}
+        <div className="nav-actions">
+          <span className="nav-location">{site.location}</span>
+          <ThemeToggle />
+          <a href={contactHref} className="nav-cta">
+            Send your website <span aria-hidden="true">↗</span>
           </a>
           <button
-            onClick={() => setOpen((o) => !o)}
+            type="button"
+            className="menu-toggle"
+            onClick={() => setOpen((value) => !value)}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            aria-label="Toggle menu"
-            className="mono md:hidden text-sm border border-ink rounded px-3 py-1.5 min-h-[44px] min-w-[44px] invert-hover"
           >
-            {open ? "CLOSE" : "MENU"}
+            <span className="menu-dots" aria-hidden="true"><i /><i /></span>
+            <span>{open ? "Close" : "Menu"}</span>
           </button>
         </div>
       </div>
@@ -88,38 +96,25 @@ export function Nav() {
         {open && (
           <motion.div
             id="mobile-menu"
+            className="mobile-menu"
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-x-0 top-full z-40 flex flex-col bg-paper border-b border-rule shadow-[0_12px_24px_-16px_rgba(22,35,43,0.4)] md:hidden max-h-[calc(100dvh-100%)] overflow-y-auto"
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.22 }}
           >
-            <nav aria-label="Mobile" className="flex flex-col divide-y divide-rule border-t border-rule">
-              {links.map((l) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  aria-current={active === l.href.slice(1) ? "true" : undefined}
-                  className={`slash-link display text-4xl px-6 py-5 ${
-                    active === l.href.slice(1) ? "slash-link-active text-ink" : "text-ink"
-                  }`}
-                >
-                  {l.label}
+            <nav aria-label="Mobile">
+              {links.map((link) => (
+                <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
+                  {link.label}
                 </a>
               ))}
             </nav>
-            <a
-              href={contactHref}
-              onClick={() => setOpen(false)}
-              className="mono text-sm px-6 py-6 text-ink-soft inline-flex items-center gap-2 min-h-[44px]"
-            >
-              <span aria-hidden className="inline-block h-2 w-2 rounded-full bg-status" />
-              {site.availability} <span aria-hidden className="text-accent">→</span>
+            <a href={contactHref} className="mobile-cta" onClick={() => setOpen(false)}>
+              Send your website <span aria-hidden="true">↗</span>
             </a>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 }

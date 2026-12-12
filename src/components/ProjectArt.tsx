@@ -120,7 +120,7 @@ function MultibaggerArt({ accent }: ArtProps) {
       />
       <line x1={40} y1={190} x2={360} y2={190} stroke={INK} strokeWidth={1.5} />
       {candles}
-      <rect x={337} y={185} width={10} height={10} fill={accent} className="animate-blink" />
+      <rect x={337} y={185} width={10} height={10} fill="none" stroke={accent} strokeWidth={2} className="animate-blink" />
     </>
   );
 }

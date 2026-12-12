@@ -7,13 +7,6 @@ export function IntroWipe() {
   const [show, setShow] = useState(true);
 
   useEffect(() => {
-    // Background tabs throttle timers. Do not leave the intro covering the
-    // page when someone opens the portfolio and returns to it later.
-    if (document.visibilityState === "hidden") {
-      setShow(false);
-      return;
-    }
-
     const t = setTimeout(() => setShow(false), 1400);
     return () => clearTimeout(t);
   }, []);

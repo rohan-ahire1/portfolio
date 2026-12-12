@@ -27,13 +27,13 @@ const siteUrl = "https://rohanahire.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Rohan Ahire — Builder · Systems · Product",
+  title: "Rohan Ahire | Websites for service businesses",
   description:
-    "Personal portfolio: Flaggo, Coachmate, Multibagger, Extracta, WhatsApp Cleaner, Clenow NSE. Games, quant, AI, mobile.",
+    "Rohan Ahire designs and builds clear, fast websites for service businesses.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Rohan Ahire — Builder",
-    description: "Six selected builds — games, quant, AI, mobile.",
+    title: "Rohan Ahire | Websites for service businesses",
+    description: "Clear websites that make a good business easy to choose.",
     type: "website",
     url: siteUrl,
     siteName: "Rohan Ahire",
@@ -42,14 +42,14 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "Rohan Ahire — Builder · Systems · Product",
+        alt: "Rohan Ahire | Websites for service businesses",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rohan Ahire — Builder",
-    description: "Six selected builds — games, quant, AI, mobile.",
+    title: "Rohan Ahire | Websites for service businesses",
+    description: "Clear websites that make a good business easy to choose.",
     images: ["/og.png"],
   },
 };
@@ -65,6 +65,9 @@ const personJsonLd = {
   description: site.tagline,
   sameAs: [site.github, site.linkedin],
   knowsAbout: [
+    "Website design",
+    "Web development",
+    "Conversion-focused content structure",
     "Next.js",
     "TypeScript",
     "Python",

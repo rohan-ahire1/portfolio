@@ -1,26 +1,15 @@
-"use client";
-
-import { now } from "@/lib/content";
+import { site } from "@/lib/content";
 
 export function Now() {
   return (
-    <section id="now" aria-label="Now" className="border-b border-rule bg-paper-secondary overflow-hidden">
-      <p className="sr-only">Currently: {now.join("; ")}.</p>
-      <div className="flex items-stretch">
-        <span className="bg-ink text-paper display text-sm px-4 py-3 min-h-[44px] shrink-0 inline-flex items-center gap-2">
-          <span aria-hidden className="inline-block h-2 w-2 rounded-full bg-status animate-pulse" />
-          NOW
-        </span>
-        <div className="flex-1 overflow-hidden flex items-center" aria-hidden="true">
-          <div className="marquee-track flex animate-marquee whitespace-nowrap">
-            {[...now, ...now].map((item, i) => (
-              <span key={i} className="mono text-xs text-ink-soft inline-flex items-center">
-                <span className="mx-4">{item}</span>
-                <span className="text-accent">·</span>
-              </span>
-            ))}
-          </div>
-        </div>
+    <section id="now" className="now-section" aria-label="Now">
+      <div className="shell now-inner">
+        <span className="now-label mono">Now</span>
+        <p>
+          Building Scoutline, testing a clearer outreach workflow, and looking for
+          service businesses with a website that could work harder.
+        </p>
+        <span className="mono now-location">{site.location}</span>
       </div>
     </section>
   );
